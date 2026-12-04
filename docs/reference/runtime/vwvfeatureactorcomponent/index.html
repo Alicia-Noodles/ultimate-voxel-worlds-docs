@@ -285,6 +285,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -699,6 +705,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -866,6 +878,87 @@
     
   
   Trees And Villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/playground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Playground
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/pink-blossom-grove/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pink Blossom Grove
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/block-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block Materials
 
     
   </span>
@@ -3395,6 +3488,8 @@
       
         
       
+        
+      
     
     
     
@@ -3538,6 +3633,33 @@
     
   
   VWVMinimapExampleBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvplaygroundexamplebuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVPlaygroundExampleBuilder
 
     
   </span>
@@ -4233,7 +4355,9 @@
 <span class="w">    </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FGuid</span><span class="p">,</span><span class="n">FPlanned</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Plans</span><span class="p">;</span>
 <span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FGuid</span><span class="o">&gt;</span><span class="w"> </span><span class="n">PlanOrder</span><span class="p">;</span><span class="n">int32</span><span class="w"> </span><span class="n">PlanCursor</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">bCapturingState</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Authority-spawned actors indexed by stable placement identity while active. */</span>
 <span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">Transient</span><span class="p">)</span><span class="w"> </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FGuid</span><span class="p">,</span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">AActor</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">Active</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Persistent generated-actor state and destruction tombstones, independent of chunk residency. */</span>
 <span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">SaveGame</span><span class="p">)</span><span class="w"> </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FGuid</span><span class="p">,</span><span class="n">FVWVFeatureActorSaveRecord</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Records</span><span class="p">;</span>
 <span class="w">    </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FGuid</span><span class="p">,</span><span class="n">int64</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Dirty</span><span class="p">;</span>
 <span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FGuid</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DirtyOrder</span><span class="p">;</span><span class="n">int32</span><span class="w"> </span><span class="n">DirtyHead</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
@@ -4246,6 +4370,7 @@
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Ready</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVFeatureActorPlan</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Plan</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Retire</span><span class="p">(</span><span class="n">FGuid</span><span class="w"> </span><span class="n">Id</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bCapture</span><span class="p">);</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Store</span><span class="p">(</span><span class="n">FVWVFeatureActorSaveRecord</span><span class="w"> </span><span class="n">Record</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Record gameplay destruction as a tombstone; retirement and teardown use their separate path. */</span>
 <span class="w">    </span><span class="n">UFUNCTION</span><span class="p">()</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">ActorDestroyed</span><span class="p">(</span><span class="n">AActor</span><span class="o">*</span><span class="w"> </span><span class="n">Actor</span><span class="p">);</span>
 <span class="p">};</span>
 </code></pre></div>

@@ -287,6 +287,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -817,6 +823,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -984,6 +996,87 @@
     
   
   Trees And Villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Playground
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pink-blossom-grove/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pink Blossom Grove
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../block-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block Materials
 
     
   </span>
@@ -3225,6 +3318,8 @@
       
         
       
+        
+      
     
     
     
@@ -3365,6 +3460,33 @@
     
   
   VWVMinimapExampleBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/editor/vwvplaygroundexamplebuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVPlaygroundExampleBuilder
 
     
   </span>
@@ -3640,6 +3762,7 @@
 <p>Use <a href="../multiplayer/">Multiplayer foundation</a>, <a href="../fluid-networking/">Fluid networking</a> and <a href="../network-relevancy/">Chunk network relevancy</a> for detailed wiring and limits. A gameplay actor spawned by a voxel feature still owns replication of its own inventory, health or other state. Buoyancy does not automatically provide networked boat physics.</p>
 <h2 id="saving">Saving</h2>
 <p>The voxel save contract records changed positions rather than whole generated chunks. Your game controls file/database storage.</p>
+<p>For a small standalone/server save, the optional synchronous <strong>Save World Changes To Slot</strong> and <strong>Load World Changes From Slot</strong> helpers persist current voxel overrides together with feature actor records. For a custom asynchronous backend, use the incremental contract below.</p>
 <ol>
 <li>Keep Save World Id and generation configuration stable for a saved world.</li>
 <li>Bind <strong>On World Save Requested</strong> and call <strong>Request World Changes Save</strong> at your chosen save/checkpoint time.</li>

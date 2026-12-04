@@ -2586,7 +2586,7 @@
       "header": "VWVFeatureActorComponent.h",
       "module": "UltimateVoxelWorldsRuntime",
       "source": "Plugins/UltimateVoxelWorlds/Source/UltimateVoxelWorldsRuntime/Public/VWVFeatureActorComponent.h",
-      "sha256": "fdf2457928d96df667342f1a047f3bf8aecedbf6957ebaddf5d472c597f0ebf9",
+      "sha256": "64fac7194f796026d595534ade16cf57f0e0b0ccda9f1b3d37d1ebfd20796e55",
       "page": "reference/runtime/vwvfeatureactorcomponent.md",
       "members": [
         {
@@ -10024,6 +10024,49 @@
           "metadata": "UFUNCTION(BlueprintCallable,Category=\"Voxel World|Examples\")",
           "anchor": "uvwvminimapexamplebuilder-createminimapexample",
           "page": "reference/editor/vwvminimapexamplebuilder.md"
+        }
+      ],
+      "delegates": []
+    },
+    {
+      "header": "VWVPlaygroundExampleBuilder.h",
+      "module": "UltimateVoxelWorldsEditor",
+      "source": "Plugins/UltimateVoxelWorlds/Source/UltimateVoxelWorldsEditor/Public/VWVPlaygroundExampleBuilder.h",
+      "sha256": "7a30f687e3d7d9c15dd8b7b2a148e92ab4a412a9aabf5289657282743c3a9a06",
+      "page": "reference/editor/vwvplaygroundexamplebuilder.md",
+      "members": [
+        {
+          "name": "UVWVPlaygroundExampleBuilder",
+          "owner": "",
+          "kind": "CLASS",
+          "line": 9,
+          "description": "Editor authoring utility. Creates editable Blueprint pawn/UI assets; no runtime UI or pawn subclass.",
+          "declaration": "class ULTIMATEVOXELWORLDSEDITOR_API UVWVPlaygroundExampleBuilder : public UBlueprintFunctionLibrary;",
+          "metadata": "UCLASS()",
+          "anchor": "uvwvplaygroundexamplebuilder",
+          "page": "reference/editor/vwvplaygroundexamplebuilder.md"
+        },
+        {
+          "name": "CreatePlaygroundExample",
+          "owner": "UVWVPlaygroundExampleBuilder",
+          "kind": "FUNCTION",
+          "line": 15,
+          "description": "Create a flying Blueprint pawn, CommonUserWidget palette and GameMode inside Samples/Playground. Refuses to overwrite existing examples. Blocks supplied here must be registered by the demo world; fluids must match its palette.",
+          "declaration": "static bool CreatePlaygroundExample(const TArray<UVWVBlockDefinition*>& Blocks,const TArray<UVWVFluidDefinition*>& Fluids);",
+          "metadata": "UFUNCTION(BlueprintCallable,Category=\"Voxel World|Examples\")",
+          "anchor": "uvwvplaygroundexamplebuilder-createplaygroundexample",
+          "page": "reference/editor/vwvplaygroundexamplebuilder.md"
+        },
+        {
+          "name": "RefreshPlaygroundPresentation",
+          "owner": "UVWVPlaygroundExampleBuilder",
+          "kind": "FUNCTION",
+          "line": 19,
+          "description": "Refresh the bundled playground widget's title and button sizing without replacing its Blueprint input/selection graphs. Edits only Samples/Playground/WBP_VWVPlayground.",
+          "declaration": "static bool RefreshPlaygroundPresentation();",
+          "metadata": "UFUNCTION(BlueprintCallable,Category=\"Voxel World|Examples\")",
+          "anchor": "uvwvplaygroundexamplebuilder-refreshplaygroundpresentation",
+          "page": "reference/editor/vwvplaygroundexamplebuilder.md"
         }
       ],
       "delegates": []

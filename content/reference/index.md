@@ -1,6 +1,6 @@
 # API reference
 
-Source-derived reference for **52 public headers** and **879 reflected declarations** (types, enum definitions, functions and properties).
+Source-derived reference for **53 public headers** and **882 reflected declarations** (types, enum definitions, functions and properties).
 
 Use the search box for a type, Blueprint function name or property. Each entry preserves the C++ signature, Unreal metadata, source comment and header line. Header downloads retain native methods, enums and helpers.
 
@@ -95,6 +95,7 @@ Use the search box for a type, Blueprint function name or property. Each entry p
 | [UVWVMeshDecorationPreset](runtime/vwvmeshdecoration.md) | CLASS |
 | [UVWVMinimapComponent](runtime/vwvminimapcomponent.md) | CLASS |
 | [UVWVMinimapExampleBuilder](editor/vwvminimapexamplebuilder.md) | CLASS |
+| [UVWVPlaygroundExampleBuilder](editor/vwvplaygroundexamplebuilder.md) | CLASS |
 | [UVWVRetainedTerrainComponent](runtime/vwvretainedterraincomponent.md) | CLASS |
 | [UVWVShareDemoBuilder](editor/vwvsharedemobuilder.md) | CLASS |
 | [UVWVUndergroundBiomeDefinition](runtime/vwvundergroundgeneration.md) | CLASS |
@@ -158,6 +159,7 @@ Use the search box for a type, Blueprint function name or property. Each entry p
 - [VWVBlockDistributionGraphAssetTypeActions](editor/vwvblockdistributiongraphassettypeactions.md)
 - [VWVGraphEditorTypes](editor/vwvgrapheditortypes.md)
 - [VWVMinimapExampleBuilder](editor/vwvminimapexamplebuilder.md)
+- [VWVPlaygroundExampleBuilder](editor/vwvplaygroundexamplebuilder.md)
 - [VWVShareDemoBuilder](editor/vwvsharedemobuilder.md)
 - [VWVWorldGenerationProfileAssetTypeActions](editor/vwvworldgenerationprofileassettypeactions.md)
 - [VWVWorldGraphAssetTypeActions](editor/vwvworldgraphassettypeactions.md)

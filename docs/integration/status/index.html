@@ -287,6 +287,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -784,6 +790,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -951,6 +963,87 @@
     
   
   Trees And Villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/playground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Playground
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/pink-blossom-grove/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pink Blossom Grove
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/block-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block Materials
 
     
   </span>
@@ -3192,6 +3285,8 @@
       
         
       
+        
+      
     
     
     
@@ -3332,6 +3427,33 @@
     
   
   VWVMinimapExampleBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/editor/vwvplaygroundexamplebuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVPlaygroundExampleBuilder
 
     
   </span>
@@ -3562,15 +3684,22 @@
 <h1 id="version-and-validation">Version and validation</h1>
 <p>This website is generated from the working source checkout, with source hashes in
 the <a href="../../reference/api-manifest.json">API manifest</a>. The descriptor currently says
-<strong>1.0.0-rc.2</strong>, but older archives with that label do not include every newer source addition.</p>
+<strong>1.0.0-rc.3</strong>. Older archives do not include every newer source addition.</p>
 <h2 id="package-versus-source">Package versus source</h2>
-<p>The earlier rc.2 package passed its clean UE 5.8.2 Win64 plugin builds, clean-demo
-automation and cook/stage checks. Its release report recorded 97 automation passes.
-Those results do not qualify a package rebuilt from later source changes.</p>
-<p>The newer terrain-adaptive village source has a successful full host build and three
-focused feature checks, plus bounded generated-world captures. No new packaged
-multiplayer soak or FPS benchmark was run for that village revision. Owner visual
-acceptance and refreshed distribution archives remain separate steps.</p>
+<p>The December 4 rc.3 candidate passed UE 5.8.2 Win64 Editor, Development and Shipping
+plugin builds. Its clean customer installation passed <strong>100 automation tests</strong>, with
+zero warnings, failures or unrun tests. The content audit loaded <strong>579 assets</strong> and
+found <strong>54 compiled graph programs</strong>, no missing assets and no external project-content
+dependencies. A focused Blueprint torch-input test also passed.</p>
+<p>The full host Editor target built successfully. All four demo maps cooked and packaged.
+A short normal-windowed D3D12 cooked startup check loaded 338 chunks, opened the actual
+Blueprint palette, toggled the torch off/on, wrote screenshots and exited normally.
+This is not a long gameplay, multiplayer soak or FPS benchmark. Owner visual acceptance
+and final Fab upload/submission remain separate steps.</p>
+<p>An earlier launch of the same demo with <code>-RenderOffscreen</code> reset its D3D12 device.
+The later windowed pass does not establish the reset's cause or long-session GPU
+stability. A non-Nanite virtual-shadow-map marking-queue warning remains. Quality and
+ray-tracing settings were not reduced to obtain a pass.</p>
 <h2 id="performance-limits">Performance limits</h2>
 <p>A recorded 1080p RX 6800M standalone run at a 20-chunk radius measured roughly
 50 FPS looking ahead and 59 looking down. This is historical hardware-specific

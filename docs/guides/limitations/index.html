@@ -287,6 +287,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -762,6 +768,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -929,6 +941,87 @@
     
   
   Trees And Villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Playground
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pink-blossom-grove/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pink Blossom Grove
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../block-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block Materials
 
     
   </span>
@@ -3170,6 +3263,8 @@
       
         
       
+        
+      
     
     
     
@@ -3310,6 +3405,33 @@
     
   
   VWVMinimapExampleBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/editor/vwvplaygroundexamplebuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVPlaygroundExampleBuilder
 
     
   </span>
@@ -3524,7 +3646,7 @@
 <li>Static ocean/cave proofs are spatially bounded. A proof that needs unavailable fields or exceeds its search bound stays unresolved; no dry edge is invented. Delayed retries can change when a previously pending region becomes visible.</li>
 <li>Live fluid spreading/reactions are bounded cellular rules, not pressure, full hydrology, realistic volume conservation, river routing or a general-purpose fluid solver.</li>
 <li>The plugin exposes fluid queries and buoyancy components. Swimming and a replicated boat/gameplay framework are not included automatically.</li>
-<li>Your game owns save-file I/O and lifecycle. Changed-voxel batches and feature actor tombstones must both be saved where used.</li>
+<li>Your game owns save lifecycle. Optional synchronous SaveGame slot helpers are supplied; custom incremental backends must persist changed-voxel batches and feature actor tombstones where used.</li>
 <li>Client/server generation assets/configuration must match. Seed replication alone does not synchronize different authored assets.</li>
 <li>The portable flying-pawn input example demonstrates standalone editing; production multiplayer input uses the owned editing component.</li>
 <li>User-provided voxel materials must support the UV/face conventions they select. Non-solid leaves/decorations and fluids have different collision behavior from solid terrain.</li>
@@ -3532,7 +3654,7 @@
 <li>Sustained 60 FPS at a 20-chunk radius has not yet been established by the available validation. No fixed hardware/player-count/performance guarantee should be advertised until a reproducible matching benchmark passes.</li>
 </ul>
 <h2 id="release-candidate-status">Release candidate status</h2>
-<p>This preparation is version <code>1.0.0-rc.2</code>. Packaging, clean-project dependency checks, forest correction and final runtime/network validation are tracked in the release preparation record. A successful editor compilation or an older test report alone does not establish that the current release candidate is publish-ready.</p>
+<p>This preparation is version <code>1.0.0-rc.3</code>. Its Win64 Editor/Development/Shipping plugin build, clean-install 100-test suite and short normal-windowed cooked startup/palette/torch check passed; see <a href="../../integration/status/">the validation record</a>. An offscreen startup reset the D3D12 device. Long-session GPU stability, owner visual acceptance and final listing submission remain separate gates. A successful editor compilation or an older test report alone does not establish that a later candidate is publish-ready.</p>
 <hr />
 <p><a href="../../integration/status/">Version and validation</a> · <a href="../../reference/">API reference</a></p>
 

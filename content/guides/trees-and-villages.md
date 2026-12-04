@@ -1,6 +1,6 @@
 # Trees and villages
 
-The active oak, birch, pine and mangrove shapes each contain six deterministic variations. They use branching trunks, irregular layered crowns and species-specific silhouettes. Existing block materials and leaf-decoration presets are retained. Shape selection remains part of the normal cross-chunk voxel feature pass.
+The active oak, birch, pine and mangrove shapes each contain six deterministic variations. The December 4 revision uses continuous compact voxel crowns, covered branch tips, tapered pine foliage and shorter grounded mangrove roots. Birch has a separate pale procedural bark block (`BirchLog`). Existing leaf materials and decoration presets are retained. Shape selection remains part of the normal cross-chunk voxel feature pass.
 
 ## Inspect and customize
 
@@ -18,7 +18,9 @@ The village spans 91 voxels and has 12 independently fitted building candidates:
 
 `B_Plains` references the village through its existing Features array. Its placement graph selects broad settlement regions; the complementary plains decoration mask leaves those regions open. Terrain and biome-selection graphs are unchanged.
 
-The village rule uses a 256-voxel cell, 48-voxel cell inset, density 0.85, maximum local building relief of four voxels and matching-biome support. Generation also checks land elevation, cave support and the authored region mask, so density is not a guaranteed village count.
+The village rule uses a 160-voxel cell, 48-voxel cell inset, density 1.0, maximum local building relief of six voxels and matching-biome support. Its updated region mask permits more candidate areas; the complementary plains vegetation mask retains a clearing buffer. The demo's minimum elevation is 22 voxels, above its sea level of 20; adjust this authored requirement if using a different sea level. Generation also checks cave support and the authored region mask, so density is not a guaranteed village count.
+
+The well is optional. A cave opening beneath this decorative part previously rejected a complete village even when ten building plots passed. The eight-building minimum, per-building support and biome checks remain enabled; an unsupported well is skipped rather than placed over the opening. Roads remain required.
 
 Surface feature settings:
 
@@ -35,7 +37,7 @@ Regenerate existing editor terrain after modifying the assets. Existing generate
 
 Open `/UltimateVoxelWorlds/Samples/Settlements/L_TreesAndVillage`. Select the **Procedural Village** and **Procedural Mixed Trees** actors and use **Regenerate World**. The map contains two bounded generation areas, not manually assembled buildings or tree actors. Chunk-preview edges can crop features that continue outside the inspected region.
 
-For the current M_Test seed 43, bounded native-field checks found a larger-village site near voxel XY `(127,-856)`. Actual generated M_Test chunks contained nine buildings across an 81-chunk inspection. The flat showcase generated all 12 buildings. These are voxel coordinates, not Unreal centimeters; account for the world actor's transform and voxel size when teleporting.
+For M_Test seed 43 with the December 4 assets, actual generated chunks contained ten village buildings near voxel anchor `(-108,-232,31)` across an 81-chunk inspection. The flat showcase generated all 12 buildings. The tree showcase now separates the four species across a 49-chunk preview so trees are not clipped by the earlier small inspection boundary. These are voxel coordinates, not Unreal centimeters; account for the world actor's transform and voxel size when teleporting.
 
 
 

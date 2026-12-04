@@ -16,6 +16,8 @@ GUIDES = {
     'ShorelinesAndUnderwaterBlocks': 'shorelines',
     'FeatureShapeDesigner_20261117': 'feature-designer',
     'FeatureActors_20261117': 'feature-actors', 'TreesAndVillages': 'trees-and-villages',
+    'Playground': 'playground', 'PinkBlossomGrove': 'pink-blossom-grove',
+    'BlockMaterials': 'block-materials',
     'MeshDecorations': 'mesh-decorations', 'BlockPlacementOccupancy': 'placement-occupancy',
     'FluidFlow': 'fluid-flow', 'FluidReactions': 'fluid-reactions',
     'FluidInteraction': 'fluid-interaction', 'FluidNetworking': 'fluid-networking',

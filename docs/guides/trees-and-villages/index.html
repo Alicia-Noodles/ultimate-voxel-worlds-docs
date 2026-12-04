@@ -22,7 +22,7 @@
         <link rel="prev" href="../feature-actors/">
       
       
-        <link rel="next" href="../mesh-decorations/">
+        <link rel="next" href="../playground/">
       
       
         
@@ -236,6 +236,12 @@
   
     
       
+      
+        
+      
+        
+      
+        
       
         
       
@@ -701,6 +707,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -958,6 +970,87 @@
   
 </nav>
       
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Playground
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pink-blossom-grove/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pink Blossom Grove
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../block-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block Materials
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3192,6 +3285,8 @@
       
         
       
+        
+      
     
     
     
@@ -3332,6 +3427,33 @@
     
   
   VWVMinimapExampleBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/editor/vwvplaygroundexamplebuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVPlaygroundExampleBuilder
 
     
   </span>
@@ -3560,7 +3682,7 @@
 
 
 <h1 id="trees-and-villages">Trees and villages</h1>
-<p>The active oak, birch, pine and mangrove shapes each contain six deterministic variations. They use branching trunks, irregular layered crowns and species-specific silhouettes. Existing block materials and leaf-decoration presets are retained. Shape selection remains part of the normal cross-chunk voxel feature pass.</p>
+<p>The active oak, birch, pine and mangrove shapes each contain six deterministic variations. The December 4 revision uses continuous compact voxel crowns, covered branch tips, tapered pine foliage and shorter grounded mangrove roots. Birch has a separate pale procedural bark block (<code>BirchLog</code>). Existing leaf materials and decoration presets are retained. Shape selection remains part of the normal cross-chunk voxel feature pass.</p>
 <h2 id="inspect-and-customize">Inspect and customize</h2>
 <ul>
 <li>Oak: <code>/UltimateVoxelWorlds/Features/S_OakTree</code>.</li>
@@ -3573,7 +3695,8 @@
 <p>The village spans 91 voxels and has 12 independently fitted building candidates: nine cottages, an inn, workshop and town hall. It also includes a road loop and connecting lanes, two gardens, two market stalls and a capped well. At least eight buildings must fit; unsuitable optional plots are skipped. Its voxel furniture is decorative. NPCs, door interaction, functional crops, beds and storage are not included in this example. Add your own actor entries through the existing shape-actor authoring system for gameplay objects; the voxel plugin has no survival-plugin dependency.</p>
 <h2 id="placement">Placement</h2>
 <p><code>B_Plains</code> references the village through its existing Features array. Its placement graph selects broad settlement regions; the complementary plains decoration mask leaves those regions open. Terrain and biome-selection graphs are unchanged.</p>
-<p>The village rule uses a 256-voxel cell, 48-voxel cell inset, density 0.85, maximum local building relief of four voxels and matching-biome support. Generation also checks land elevation, cave support and the authored region mask, so density is not a guaranteed village count.</p>
+<p>The village rule uses a 160-voxel cell, 48-voxel cell inset, density 1.0, maximum local building relief of six voxels and matching-biome support. Its updated region mask permits more candidate areas; the complementary plains vegetation mask retains a clearing buffer. The demo's minimum elevation is 22 voxels, above its sea level of 20; adjust this authored requirement if using a different sea level. Generation also checks cave support and the authored region mask, so density is not a guaranteed village count.</p>
+<p>The well is optional. A cave opening beneath this decorative part previously rejected a complete village even when ten building plots passed. The eight-building minimum, per-building support and biome checks remain enabled; an unsupported well is skipped rather than placed over the opening. Roads remain required.</p>
 <p>Surface feature settings:</p>
 <ul>
 <li><strong>Placement Cell Inset:</strong> constrains the random anchor to the cell interior. An inset at least as large as the structure's XY radius keeps structures from adjacent cells apart.</li>
@@ -3585,7 +3708,7 @@
 <p>Regenerate existing editor terrain after modifying the assets. Existing generated chunks do not automatically change because a shape asset was saved.</p>
 <h2 id="example">Example</h2>
 <p>Open <code>/UltimateVoxelWorlds/Samples/Settlements/L_TreesAndVillage</code>. Select the <strong>Procedural Village</strong> and <strong>Procedural Mixed Trees</strong> actors and use <strong>Regenerate World</strong>. The map contains two bounded generation areas, not manually assembled buildings or tree actors. Chunk-preview edges can crop features that continue outside the inspected region.</p>
-<p>For the current M_Test seed 43, bounded native-field checks found a larger-village site near voxel XY <code>(127,-856)</code>. Actual generated M_Test chunks contained nine buildings across an 81-chunk inspection. The flat showcase generated all 12 buildings. These are voxel coordinates, not Unreal centimeters; account for the world actor's transform and voxel size when teleporting.</p>
+<p>For M_Test seed 43 with the December 4 assets, actual generated chunks contained ten village buildings near voxel anchor <code>(-108,-232,31)</code> across an 81-chunk inspection. The flat showcase generated all 12 buildings. The tree showcase now separates the four species across a 49-chunk preview so trees are not clipped by the earlier small inspection boundary. These are voxel coordinates, not Unreal centimeters; account for the world actor's transform and voxel size when teleporting.</p>
 <hr />
 <p><a href="../../integration/status/">Version and validation</a> · <a href="../../reference/">API reference</a></p>
 

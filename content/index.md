@@ -3,7 +3,7 @@
 **Build voxel worlds with graphs.** Author terrain, biome regions, caves, ores and
 reusable features, then generate editable 3D chunks in Unreal Engine.
 
-![A procedurally generated terrain-adaptive village](assets/actual-village.png)
+![A procedurally generated terrain-adaptive village](assets/release-village.jpg)
 
 **ParallelBeamStudio · Free plugin · Unreal Engine 5.8 · Windows 64-bit**
 
@@ -17,6 +17,9 @@ checkout; they are not a guarantee about every previously downloaded ZIP.
 | I want to… | Open |
 | --- | --- |
 | Generate my first world | [Getting started](guides/getting-started.md) |
+| Try block/liquid editing and the torch | [Blueprint playground](guides/playground.md) |
+| Author pink blossom terrain and trees | [Pink Blossom Grove](guides/pink-blossom-grove.md) |
+| Customize PBR textures and optional POM | [Block materials](guides/block-materials.md) |
 | Design terrain and biome regions | [Biome graph](guides/biome-graph.md) |
 | Add caves, underground biomes and ores | [Underground authoring](guides/underground.md) |
 | Paint a tree or building | [Feature designer](guides/feature-designer.md) |
@@ -39,8 +42,9 @@ village furniture and replicated boat physics belong to your game.
 
 ## Version and validation
 
-The validation engine is **UE 5.8.2**. Older **1.0.0-rc.2** archives predate the
-larger trees/village additions. Read [version and validation](integration/status.md)
+The validation engine is **UE 5.8.2**, candidate **1.0.0-rc.3**. The candidate passed
+100 automation tests and a short cooked Windows startup/palette/torch check.
+Read [version and validation](integration/status.md)
 before distributing a new build. A sustained 20-chunk-radius / 60-FPS guarantee
 has not been established. See [limits](guides/limitations.md) and
 [performance](guides/performance.md) when choosing settings.

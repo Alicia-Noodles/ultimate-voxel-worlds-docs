@@ -392,7 +392,9 @@ The complete source includes native helpers and implementation details. Private 
         TMap<FGuid,FPlanned> Plans;
         TArray<FGuid> PlanOrder;int32 PlanCursor=0;
         bool bCapturingState=false;
+        /** Authority-spawned actors indexed by stable placement identity while active. */
         UPROPERTY(Transient) TMap<FGuid,TObjectPtr<AActor>> Active;
+        /** Persistent generated-actor state and destruction tombstones, independent of chunk residency. */
         UPROPERTY(SaveGame) TMap<FGuid,FVWVFeatureActorSaveRecord> Records;
         TMap<FGuid,int64> Dirty;
         TArray<FGuid> DirtyOrder;int32 DirtyHead=0;
@@ -405,6 +407,7 @@ The complete source includes native helpers and implementation details. Private 
         bool Ready(const FVWVFeatureActorPlan& Plan) const;
         void Retire(FGuid Id,bool bCapture);
         void Store(FVWVFeatureActorSaveRecord Record);
+        /** Record gameplay destruction as a tombstone; retirement and teardown use their separate path. */
         UFUNCTION() void ActorDestroyed(AActor* Actor);
     };
     ```

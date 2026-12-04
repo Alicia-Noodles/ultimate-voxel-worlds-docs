@@ -25,6 +25,9 @@
         <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/guides/biome-graph/</loc>
       </url>
       <url>
+        <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/guides/block-materials/</loc>
+      </url>
+      <url>
         <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/guides/chunk-streaming/</loc>
       </url>
       <url>
@@ -73,7 +76,13 @@
         <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/guides/performance/</loc>
       </url>
       <url>
+        <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/guides/pink-blossom-grove/</loc>
+      </url>
+      <url>
         <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/guides/placement-occupancy/</loc>
+      </url>
+      <url>
+        <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/guides/playground/</loc>
       </url>
       <url>
         <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/guides/ray-tracing/</loc>
@@ -125,6 +134,9 @@
       </url>
       <url>
         <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/reference/editor/vwvminimapexamplebuilder/</loc>
+      </url>
+      <url>
+        <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/reference/editor/vwvplaygroundexamplebuilder/</loc>
       </url>
       <url>
         <loc>https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/reference/editor/vwvsharedemobuilder/</loc>

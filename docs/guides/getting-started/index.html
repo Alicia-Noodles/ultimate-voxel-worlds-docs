@@ -287,6 +287,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -823,6 +829,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -990,6 +1002,87 @@
     
   
   Trees And Villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../playground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Playground
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pink-blossom-grove/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pink Blossom Grove
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../block-materials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Block Materials
 
     
   </span>
@@ -3231,6 +3324,8 @@
       
         
       
+        
+      
     
     
     
@@ -3371,6 +3466,33 @@
     
   
   VWVMinimapExampleBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/editor/vwvplaygroundexamplebuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVPlaygroundExampleBuilder
 
     
   </span>
@@ -3646,12 +3768,12 @@
 <li>Install <code>UltimateVoxelWorlds</code> under your project's <code>Plugins</code> directory, or install the Fab engine plugin. Enable it and restart Unreal when prompted.
    In <strong>Project Settings → Engine → General Settings</strong>, use <strong>CommonGameViewportClient</strong> as the Game Viewport Client Class, or derive your existing viewport client from it. CommonUI requires this for input routing; the supplied demo project is already configured.</li>
 <li>Enable <strong>Show Plugin Content</strong> in the Content Browser settings.</li>
-<li>Open <code>/UltimateVoxelWorlds/Maps/M_Test</code>.</li>
+<li>Open <code>/UltimateVoxelWorlds/Maps/M_Playground</code>.</li>
 <li>Press <strong>Play</strong>. Terrain generation and startup preload are enabled on the world actor. The example has a flying Blueprint pawn, so you can inspect the terrain without a character or swimming implementation.</li>
 <li>To inspect terrain without Play, select the <strong>VWVWorldActor</strong>, then click <strong>Regenerate World</strong>. Preview components are transient and are regenerated after reopening a map.</li>
 </ol>
 <p>The demo is a plugin-local copy of the development test map. Its terrain, biome layout, caves, ores, water, sky and post-process configuration are included. Survival-specific chests/workbenches are excluded because they belong to a different product. The original project test map is not deleted by release preparation.</p>
-<p>The optional underground authoring example is <code>/UltimateVoxelWorlds/Samples/Underground/L_UndergroundShowcase</code>, using <code>DA_UndergroundWorld</code> and <code>Graphs/G_UndergroundExampleSurface</code> in that folder. Select its world actor and regenerate to inspect its cutaway. This is an additional example; the main starting map remains <code>M_Test</code>.</p>
+<p>The optional underground authoring example is <code>/UltimateVoxelWorlds/Samples/Underground/L_UndergroundShowcase</code>, using <code>DA_UndergroundWorld</code> and <code>Graphs/G_UndergroundExampleSurface</code> in that folder. Select its world actor and regenerate to inspect its cutaway. This is an additional example; the main starting map is <code>M_Playground</code>; the original <code>M_Test</code> remains included.</p>
 <h3 id="demo-controls">Demo controls</h3>
 <table>
 <thead>
@@ -3674,16 +3796,16 @@
 <td>Fly up / down</td>
 </tr>
 <tr>
-<td>1</td>
-<td>Place water at the picked adjacent voxel</td>
+<td>Tab</td>
+<td>Open the block and liquid palette</td>
 </tr>
 <tr>
-<td>2</td>
-<td>Place lava at the picked adjacent voxel</td>
+<td>Right mouse</td>
+<td>Place the selected block or liquid</td>
 </tr>
 <tr>
-<td>3</td>
-<td>Place a grass block at the picked adjacent voxel</td>
+<td>F</td>
+<td>Toggle the camera-mounted torch</td>
 </tr>
 <tr>
 <td>Left mouse</td>
@@ -3693,7 +3815,7 @@
 </table>
 <p>The initial flying-pawn example demonstrates standalone edits. For multiplayer player input, use the owned editing component described in <a href="../integration/">Integration</a>. World generation and the network API are separate from this sample input wiring.</p>
 <h2 id="change-the-world">Change the world</h2>
-<p>The demo world actor references <code>/UltimateVoxelWorlds/Demo/World/DA_CompactBiomeProfile</code> and <code>/UltimateVoxelWorlds/Demo/World/G_CompactBiomeWorld</code>. Duplicate these before authoring your own version.</p>
+<p>The demo world actor references <code>/UltimateVoxelWorlds/Demo/World/DA_CompactBiomeProfile</code> and <code>/UltimateVoxelWorlds/Demo/World/G_CompactBiomeWorld_PinkGrove</code>. Duplicate these before authoring your own version.</p>
 <ul>
 <li><strong>Seed:</strong> change World Seed on the actor with Override Profile Seed enabled, or change the profile seed and disable that override. Regenerate.</li>
 <li><strong>Biome regions:</strong> edit the graph's noise/mask/biome nodes leading to <strong>Biomes Output</strong>. Each Biome node references a biome Data Asset. Height output is separate from biome selection. Compile, save, then regenerate.</li>

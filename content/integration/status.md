@@ -2,18 +2,26 @@
 
 This website is generated from the working source checkout, with source hashes in
 the [API manifest](../reference/api-manifest.json). The descriptor currently says
-**1.0.0-rc.2**, but older archives with that label do not include every newer source addition.
+**1.0.0-rc.3**. Older archives do not include every newer source addition.
 
 ## Package versus source
 
-The earlier rc.2 package passed its clean UE 5.8.2 Win64 plugin builds, clean-demo
-automation and cook/stage checks. Its release report recorded 97 automation passes.
-Those results do not qualify a package rebuilt from later source changes.
+The December 4 rc.3 candidate passed UE 5.8.2 Win64 Editor, Development and Shipping
+plugin builds. Its clean customer installation passed **100 automation tests**, with
+zero warnings, failures or unrun tests. The content audit loaded **579 assets** and
+found **54 compiled graph programs**, no missing assets and no external project-content
+dependencies. A focused Blueprint torch-input test also passed.
 
-The newer terrain-adaptive village source has a successful full host build and three
-focused feature checks, plus bounded generated-world captures. No new packaged
-multiplayer soak or FPS benchmark was run for that village revision. Owner visual
-acceptance and refreshed distribution archives remain separate steps.
+The full host Editor target built successfully. All four demo maps cooked and packaged.
+A short normal-windowed D3D12 cooked startup check loaded 338 chunks, opened the actual
+Blueprint palette, toggled the torch off/on, wrote screenshots and exited normally.
+This is not a long gameplay, multiplayer soak or FPS benchmark. Owner visual acceptance
+and final Fab upload/submission remain separate steps.
+
+An earlier launch of the same demo with `-RenderOffscreen` reset its D3D12 device.
+The later windowed pass does not establish the reset's cause or long-session GPU
+stability. A non-Nanite virtual-shadow-map marking-queue warning remains. Quality and
+ray-tracing settings were not reduced to obtain a pass.
 
 ## Performance limits
 

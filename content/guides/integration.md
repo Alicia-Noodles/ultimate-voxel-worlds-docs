@@ -28,6 +28,8 @@ Use [Multiplayer foundation](multiplayer.md), [Fluid networking](fluid-networkin
 
 The voxel save contract records changed positions rather than whole generated chunks. Your game controls file/database storage.
 
+For a small standalone/server save, the optional synchronous **Save World Changes To Slot** and **Load World Changes From Slot** helpers persist current voxel overrides together with feature actor records. For a custom asynchronous backend, use the incremental contract below.
+
 1. Keep Save World Id and generation configuration stable for a saved world.
 2. Bind **On World Save Requested** and call **Request World Changes Save** at your chosen save/checkpoint time.
 3. Upsert the batch into the existing saved world; do not replace the whole world with only the latest changed-position batch.

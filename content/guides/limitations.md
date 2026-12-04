@@ -8,7 +8,7 @@ Copyright 2026 ParallelBeamStudio. All Rights Reserved.
 - Static ocean/cave proofs are spatially bounded. A proof that needs unavailable fields or exceeds its search bound stays unresolved; no dry edge is invented. Delayed retries can change when a previously pending region becomes visible.
 - Live fluid spreading/reactions are bounded cellular rules, not pressure, full hydrology, realistic volume conservation, river routing or a general-purpose fluid solver.
 - The plugin exposes fluid queries and buoyancy components. Swimming and a replicated boat/gameplay framework are not included automatically.
-- Your game owns save-file I/O and lifecycle. Changed-voxel batches and feature actor tombstones must both be saved where used.
+- Your game owns save lifecycle. Optional synchronous SaveGame slot helpers are supplied; custom incremental backends must persist changed-voxel batches and feature actor tombstones where used.
 - Client/server generation assets/configuration must match. Seed replication alone does not synchronize different authored assets.
 - The portable flying-pawn input example demonstrates standalone editing; production multiplayer input uses the owned editing component.
 - User-provided voxel materials must support the UV/face conventions they select. Non-solid leaves/decorations and fluids have different collision behavior from solid terrain.
@@ -17,7 +17,7 @@ Copyright 2026 ParallelBeamStudio. All Rights Reserved.
 
 ## Release candidate status
 
-This preparation is version `1.0.0-rc.2`. Packaging, clean-project dependency checks, forest correction and final runtime/network validation are tracked in the release preparation record. A successful editor compilation or an older test report alone does not establish that the current release candidate is publish-ready.
+This preparation is version `1.0.0-rc.3`. Its Win64 Editor/Development/Shipping plugin build, clean-install 100-test suite and short normal-windowed cooked startup/palette/torch check passed; see [the validation record](../integration/status.md). An offscreen startup reset the D3D12 device. Long-session GPU stability, owner visual acceptance and final listing submission remain separate gates. A successful editor compilation or an older test report alone does not establish that a later candidate is publish-ready.
 
 
 ---

@@ -11,13 +11,13 @@ The initial release targets Windows 64-bit and Unreal Engine 5.8; the developmen
 1. Install `UltimateVoxelWorlds` under your project's `Plugins` directory, or install the Fab engine plugin. Enable it and restart Unreal when prompted.
    In **Project Settings → Engine → General Settings**, use **CommonGameViewportClient** as the Game Viewport Client Class, or derive your existing viewport client from it. CommonUI requires this for input routing; the supplied demo project is already configured.
 2. Enable **Show Plugin Content** in the Content Browser settings.
-3. Open `/UltimateVoxelWorlds/Maps/M_Test`.
+3. Open `/UltimateVoxelWorlds/Maps/M_Playground`.
 4. Press **Play**. Terrain generation and startup preload are enabled on the world actor. The example has a flying Blueprint pawn, so you can inspect the terrain without a character or swimming implementation.
 5. To inspect terrain without Play, select the **VWVWorldActor**, then click **Regenerate World**. Preview components are transient and are regenerated after reopening a map.
 
 The demo is a plugin-local copy of the development test map. Its terrain, biome layout, caves, ores, water, sky and post-process configuration are included. Survival-specific chests/workbenches are excluded because they belong to a different product. The original project test map is not deleted by release preparation.
 
-The optional underground authoring example is `/UltimateVoxelWorlds/Samples/Underground/L_UndergroundShowcase`, using `DA_UndergroundWorld` and `Graphs/G_UndergroundExampleSurface` in that folder. Select its world actor and regenerate to inspect its cutaway. This is an additional example; the main starting map remains `M_Test`.
+The optional underground authoring example is `/UltimateVoxelWorlds/Samples/Underground/L_UndergroundShowcase`, using `DA_UndergroundWorld` and `Graphs/G_UndergroundExampleSurface` in that folder. Select its world actor and regenerate to inspect its cutaway. This is an additional example; the main starting map is `M_Playground`; the original `M_Test` remains included.
 
 ### Demo controls
 
@@ -26,16 +26,16 @@ The optional underground authoring example is `/UltimateVoxelWorlds/Samples/Unde
 | Mouse | Look |
 | W / A / S / D | Fly horizontally |
 | E / Q | Fly up / down |
-| 1 | Place water at the picked adjacent voxel |
-| 2 | Place lava at the picked adjacent voxel |
-| 3 | Place a grass block at the picked adjacent voxel |
+| Tab | Open the block and liquid palette |
+| Right mouse | Place the selected block or liquid |
+| F | Toggle the camera-mounted torch |
 | Left mouse | Remove the picked solid block or fluid |
 
 The initial flying-pawn example demonstrates standalone edits. For multiplayer player input, use the owned editing component described in [Integration](integration.md). World generation and the network API are separate from this sample input wiring.
 
 ## Change the world
 
-The demo world actor references `/UltimateVoxelWorlds/Demo/World/DA_CompactBiomeProfile` and `/UltimateVoxelWorlds/Demo/World/G_CompactBiomeWorld`. Duplicate these before authoring your own version.
+The demo world actor references `/UltimateVoxelWorlds/Demo/World/DA_CompactBiomeProfile` and `/UltimateVoxelWorlds/Demo/World/G_CompactBiomeWorld_PinkGrove`. Duplicate these before authoring your own version.
 
 - **Seed:** change World Seed on the actor with Override Profile Seed enabled, or change the profile seed and disable that override. Regenerate.
 - **Biome regions:** edit the graph's noise/mask/biome nodes leading to **Biomes Output**. Each Biome node references a biome Data Asset. Height output is separate from biome selection. Compile, save, then regenerate.
