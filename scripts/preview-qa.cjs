@@ -22,21 +22,23 @@ const server = http.createServer((request, response) => {
   let browser;
   try {
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-    const base = `http://127.0.0.1:${server.address().port}`;
+    const base = process.env.DOCS_URL || `http://127.0.0.1:${server.address().port}`;
+    const prefix = process.env.DOCS_URL ? 'live-' : '';
     browser = await chromium.launch({ headless: true, executablePath: process.env.DOCS_CHROMIUM });
     const page = await browser.newPage({viewport:{width:1440,height:1000}});
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(base, {waitUntil:'networkidle'});
-    await page.screenshot({path:path.join(qa,'desktop.png')});
+    const response = await page.goto(base + '/', {waitUntil:'networkidle'});
+    if (response.status() !== 200) throw Error(`Home HTTP ${response.status()}`);
+    await page.screenshot({path:path.join(qa,prefix+'desktop.png')});
     const title = await page.title();
     const home = await page.locator('h1').innerText();
     await page.goto(base + '/reference/runtime/vwvworldactor/#avwvworldactor-setvoxelblockat', {waitUntil:'networkidle'});
     const member = page.locator('#avwvworldactor-setvoxelblockat');
     await member.waitFor({state:'visible'});
-    await page.screenshot({path:path.join(qa,'api.png')});
+    await page.screenshot({path:path.join(qa,prefix+'api.png')});
     // Search uses the site's generated index, not an external search service.
-    await page.goto(base, {waitUntil:'networkidle'});
+    await page.goto(base + '/', {waitUntil:'networkidle'});
     await page.keyboard.press('Control+k');
     const search = page.getByRole('combobox', {name:'Search'});
     await search.fill('SetVoxelBlockAt');
@@ -45,13 +47,16 @@ const server = http.createServer((request, response) => {
     await results.waitFor({state:'visible'});
     const searchResults = await results.innerText();
     if (!searchResults.includes('SetVoxelBlockAt')) errors.push('Search did not return SetVoxelBlockAt.');
+    const exactResult = page.locator('a:visible[href*="#avwvworldactor-setvoxelblockat"]').first();
+    await exactResult.click();
+    await page.waitForURL('**/reference/runtime/vwvworldactor/#avwvworldactor-setvoxelblockat');
     await page.setViewportSize({width:390,height:844});
-    await page.goto(base, {waitUntil:'networkidle'});
-    await page.screenshot({path:path.join(qa,'mobile.png'),fullPage:true});
+    await page.goto(base + '/', {waitUntil:'networkidle'});
+    await page.screenshot({path:path.join(qa,prefix+'mobile.png'),fullPage:true});
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     if (overflow) errors.push('Home page overflows the mobile viewport.');
-    const report = {title,home,apiAnchor:true,search:searchResults.includes('SetVoxelBlockAt'),mobileOverflow:overflow,errors};
-    fs.writeFileSync(path.join(qa,'report.json'), JSON.stringify(report,null,2));
+    const report = {title,home,apiAnchor:true,search:searchResults.includes('SetVoxelBlockAt'),searchResultNavigation:true,mobileOverflow:overflow,errors};
+    fs.writeFileSync(path.join(qa,prefix+'report.json'), JSON.stringify(report,null,2));
     console.log(JSON.stringify(report,null,2));
     if (errors.length) process.exitCode=1;
   } finally {
