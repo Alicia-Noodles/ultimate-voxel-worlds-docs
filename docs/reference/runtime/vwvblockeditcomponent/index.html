@@ -1,0 +1,4833 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guides, procedural examples and Blueprint&#x2f;C++ API reference for Ultimate Voxel Worlds">
+      
+      
+        <meta name="author" content="ParallelBeamStudio">
+      
+      
+        <link rel="canonical" href="https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/reference/runtime/vwvblockeditcomponent/">
+      
+      
+      
+      
+        <link rel="prev" href="../vwvblockdistributiongraph/">
+      
+      
+        <link rel="next" href="../vwvbuoyancycomponent/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>VWVBlockEditComponent - Ultimate Voxel Worlds</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Ultimate Voxel Worlds" class="md-header__button md-logo" aria-label="Ultimate Voxel Worlds" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ultimate Voxel Worlds
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VWVBlockEditComponent
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="cyan"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guides/getting-started/" class="md-tabs__link">
+          
+  
+  Start here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guides/biome-graph/" class="md-tabs__link">
+          
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../examples/" class="md-tabs__link">
+          
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Ultimate Voxel Worlds" class="md-nav__button md-logo" aria-label="Ultimate Voxel Worlds" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Ultimate Voxel Worlds
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start here
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Start here
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Integration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../integration/cpp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  C++ setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../integration/status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Version and validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Limitations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/biome-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biome Graph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/shorelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shorelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/feature-designer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature Designer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/feature-actors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature Actors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/trees-and-villages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trees And Villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/mesh-decorations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mesh Decorations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/placement-occupancy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Placement Occupancy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Flow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-reactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Reactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-interaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Interaction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Networking
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multiplayer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/network-relevancy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Network Relevancy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/world-saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World Saving
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/startup-preload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Startup Preload
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/minimap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minimap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/world-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World Data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/chunk-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chunk Streaming
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/streaming-budgets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Streaming Budgets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/water-material/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Water Material
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sky
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/clouds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Clouds
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/ray-tracing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ray Tracing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/underground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Underground
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/settlements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trees and villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/underground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Caves and ores
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/fluids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Water and lava
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multiplayer edits
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Saving changes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graph-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Graph operations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runtime
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Runtime
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ultimatevoxelworldsruntime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UltimateVoxelWorldsRuntime
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvbiomedefinition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBiomeDefinition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvbiometerrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBiomeTerrain
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvblockdefinition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockDefinition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvblockdistributiongraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockDistributionGraph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockEditComponent
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockEditComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-voxelworld" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::VoxelWorld
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-bautofindworld" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bAutoFindWorld
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-benableclientprediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bEnableClientPrediction
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxpendingrequests" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxPendingRequests
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-predictiontimeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::PredictionTimeout
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxeditdistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxEditDistance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-brequirelineofsight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bRequireLineOfSight
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-brequireplacementsupport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bRequirePlacementSupport
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxrequestspersecond" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxRequestsPerSecond
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-requestburst" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RequestBurst
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-bworldsynchronized" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bWorldSynchronized
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-busechunkrelevancy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bUseChunkRelevancy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-networkrelevancypadding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::NetworkRelevancyPadding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxnetworkchunkcheckspertick" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxNetworkChunkChecksPerTick
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxnetworkcellscanspertick" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxNetworkCellScansPerTick
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-receivednetworkrecordcount" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::ReceivedNetworkRecordCount
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxnetworksubscriptioncheckspertick" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxNetworkSubscriptionChecksPerTick
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-networksubscriptionbudgetms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::NetworkSubscriptionBudgetMs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-bnetworksubscriptionrebuilding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bNetworkSubscriptionRebuilding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-lastnetworksubscriptionworkms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::LastNetworkSubscriptionWorkMs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-lastnetworksubscriptionchecks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::LastNetworkSubscriptionChecks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-lastrequestfailurereason" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::LastRequestFailureReason
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-onblockeditresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::OnBlockEditResult
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-onworldsynchronized" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::OnWorldSynchronized
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-onworldsyncfailed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::OnWorldSyncFailed
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-requestblockedit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RequestBlockEdit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-requestblockeditathit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RequestBlockEditAtHit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-restartworldsynchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RestartWorldSynchronization
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-requestfluidedit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RequestFluidEdit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-requestfluideditathit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RequestFluidEditAtHit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-getpendingblockeditcount" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::GetPendingBlockEditCount
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delegate-signatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Delegate signatures
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#header-declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Header declarations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvbuoyancycomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBuoyancyComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvcavegeneration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVCaveGeneration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvchunkcoordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkCoordinates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvchunkmesher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkMesher
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvchunkpriority/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkPriority
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvchunkworkscheduler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkWorkScheduler
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvconnectedwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVConnectedWater
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfeatureactorcomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureActorComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfeatureactorpersistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureActorPersistence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfeaturecandidatecache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureCandidateCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfeatureshapeasset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureShapeAsset
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfluiddefinition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidDefinition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfluideditmeshcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidEditMeshCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfluidinteractioncomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidInteractionComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfluidinteractiontypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidInteractionTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfluidreactionrule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidReactionRule
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvmeshcommitbatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMeshCommitBatch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvmeshdecoration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMeshDecoration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvmeshupdatesafety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMeshUpdateSafety
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvminimapcomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMinimapComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvminimapdata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMinimapData
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvnetworktypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVNetworkTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvoceancaveconnectivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVOceanCaveConnectivity
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvoceanopeningcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVOceanOpeningCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvoceanrefreshpolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVOceanRefreshPolicy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvplayereditpolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVPlayerEditPolicy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvretainedterraincomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVRetainedTerrainComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvsurfacespawnsearch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVSurfaceSpawnSearch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvterraineditmeshcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVTerrainEditMeshCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvundergroundfieldcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVUndergroundFieldCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvundergroundgeneration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVUndergroundGeneration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvundergroundwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVUndergroundWater
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvwatergeneration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWaterGeneration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldactor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldActor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldchangessavegame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldChangesSaveGame
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworlddatacache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldDataCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldgraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGraph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldsavetypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldSaveTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Editor
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Editor
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/ultimatevoxelworldseditor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UltimateVoxelWorldsEditor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvblockdistributiongraphassettypeactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockDistributionGraphAssetTypeActions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvgrapheditortypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVGraphEditorTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvminimapexamplebuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMinimapExampleBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvsharedemobuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVShareDemoBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvworldgenerationprofileassettypeactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGenerationProfileAssetTypeActions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvworldgraphassettypeactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGraphAssetTypeActions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvworldgraphfactory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGraphFactory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-voxelworld" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::VoxelWorld
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-bautofindworld" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bAutoFindWorld
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-benableclientprediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bEnableClientPrediction
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxpendingrequests" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxPendingRequests
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-predictiontimeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::PredictionTimeout
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxeditdistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxEditDistance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-brequirelineofsight" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bRequireLineOfSight
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-brequireplacementsupport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bRequirePlacementSupport
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxrequestspersecond" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxRequestsPerSecond
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-requestburst" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RequestBurst
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-bworldsynchronized" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bWorldSynchronized
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-busechunkrelevancy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bUseChunkRelevancy
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-networkrelevancypadding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::NetworkRelevancyPadding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxnetworkchunkcheckspertick" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxNetworkChunkChecksPerTick
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxnetworkcellscanspertick" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxNetworkCellScansPerTick
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-receivednetworkrecordcount" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::ReceivedNetworkRecordCount
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-maxnetworksubscriptioncheckspertick" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::MaxNetworkSubscriptionChecksPerTick
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-networksubscriptionbudgetms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::NetworkSubscriptionBudgetMs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-bnetworksubscriptionrebuilding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::bNetworkSubscriptionRebuilding
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-lastnetworksubscriptionworkms" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::LastNetworkSubscriptionWorkMs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-lastnetworksubscriptionchecks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::LastNetworkSubscriptionChecks
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-lastrequestfailurereason" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::LastRequestFailureReason
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-onblockeditresult" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::OnBlockEditResult
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-onworldsynchronized" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::OnWorldSynchronized
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-onworldsyncfailed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::OnWorldSyncFailed
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-requestblockedit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RequestBlockEdit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-requestblockeditathit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RequestBlockEditAtHit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-restartworldsynchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RestartWorldSynchronization
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-requestfluidedit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RequestFluidEdit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-requestfluideditathit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::RequestFluidEditAtHit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvblockeditcomponent-getpendingblockeditcount" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVBlockEditComponent::GetPendingBlockEditCount
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delegate-signatures" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Delegate signatures
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#header-declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Header declarations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="vwvblockeditcomponent">VWVBlockEditComponent</h1>
+<p><strong>Module:</strong> <code>UltimateVoxelWorldsRuntime</code> · <strong>Header:</strong> <code>VWVBlockEditComponent.h</code></p>
+<p><a href="../../headers/runtime/VWVBlockEditComponent.h">Download exact header</a></p>
+<p>Reflected entries below are public declarations. Editor APIs require an editor module; do not include them in packaged runtime code.</p>
+<h2 id="uvwvblockeditcomponent">UVWVBlockEditComponent</h2>
+<p><code>CLASS</code> · source line 18</p>
+<p>Add to a replicated player Pawn or PlayerController Blueprint on both peers.
+Owned RPCs carry requests; world geometry itself is generated locally.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSRUNTIME_API</span><span class="w"> </span><span class="n">UVWVBlockEditComponent</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UActorComponent</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UCLASS</span><span class="p">(</span><span class="n">ClassGroup</span><span class="o">=</span><span class="p">(</span><span class="n">Voxel</span><span class="p">),</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">BlueprintSpawnableComponent</span><span class="p">,</span><span class="n">DisplayName</span><span class="o">=</span><span class="s">"VWV Block Edits"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-voxelworld">UVWVBlockEditComponent::VoxelWorld</h2>
+<p><code>PROPERTY</code> · source line 26</p>
+<p>Voxel world this component operates on. Configure explicitly when automatic resolution would be ambiguous.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">AVWVWorldActor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">VoxelWorld</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-bautofindworld">UVWVBlockEditComponent::bAutoFindWorld</h2>
+<p><code>PROPERTY</code> · source line 28</p>
+<p>Automatically resolve a voxel world when no world reference is configured. Prefer an explicit reference when a level has multiple worlds.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bAutoFindWorld</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-benableclientprediction">UVWVBlockEditComponent::bEnableClientPrediction</h2>
+<p><code>PROPERTY</code> · source line 30</p>
+<p>Allow the owning client to preview accepted local block edits before server confirmation; rejection/correction remains authoritative.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bEnableClientPrediction</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-maxpendingrequests">UVWVBlockEditComponent::MaxPendingRequests</h2>
+<p><code>PROPERTY</code> · source line 32</p>
+<p>Maximum unconfirmed edit requests retained by this component before admitting more predictions.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">MaxPendingRequests</span><span class="o">=</span><span class="mi">32</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"64"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-predictiontimeout">UVWVBlockEditComponent::PredictionTimeout</h2>
+<p><code>PROPERTY</code> · source line 34</p>
+<p>Seconds an unconfirmed block prediction may wait before being discarded/corrected.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">PredictionTimeout</span><span class="o">=</span><span class="mf">5.f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-maxeditdistance">UVWVBlockEditComponent::MaxEditDistance</h2>
+<p><code>PROPERTY</code> · source line 36</p>
+<p>Maximum distance in centimeters from the actual player viewpoint to an edit target.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">MaxEditDistance</span><span class="o">=</span><span class="mf">800.f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Server Validation"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0"</span><span class="p">,</span><span class="n">Units</span><span class="o">=</span><span class="s">"cm"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-brequirelineofsight">UVWVBlockEditComponent::bRequireLineOfSight</h2>
+<p><code>PROPERTY</code> · source line 38</p>
+<p>Require an unobstructed server-side line of sight to the requested target in addition to distance checks.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bRequireLineOfSight</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Server Validation"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-brequireplacementsupport">UVWVBlockEditComponent::bRequirePlacementSupport</h2>
+<p><code>PROPERTY</code> · source line 40</p>
+<p>Require a neighboring solid/supporting cell when placing a new block.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bRequirePlacementSupport</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Server Validation"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-maxrequestspersecond">UVWVBlockEditComponent::MaxRequestsPerSecond</h2>
+<p><code>PROPERTY</code> · source line 42</p>
+<p>Sustained edit/request admission limit per second, used to bound server request work.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">MaxRequestsPerSecond</span><span class="o">=</span><span class="mf">20.f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Server Validation"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"120"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-requestburst">UVWVBlockEditComponent::RequestBurst</h2>
+<p><code>PROPERTY</code> · source line 44</p>
+<p>Additional token capacity allowing a short burst of edit requests above the sustained rate.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">RequestBurst</span><span class="o">=</span><span class="mi">8</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Server Validation"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"32"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-bworldsynchronized">UVWVBlockEditComponent::bWorldSynchronized</h2>
+<p><code>PROPERTY</code> · source line 46</p>
+<p>Whether initial edited-world synchronization has caught up. Later edits or changes of interest can still require more updates.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bWorldSynchronized</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-busechunkrelevancy">UVWVBlockEditComponent::bUseChunkRelevancy</h2>
+<p><code>PROPERTY</code> · source line 48</p>
+<p>Server settings. Derives a 3D interest box from the authoritative pawn and world streaming radii.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bUseChunkRelevancy</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditDefaultsOnly</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-networkrelevancypadding">UVWVBlockEditComponent::NetworkRelevancyPadding</h2>
+<p><code>PROPERTY</code> · source line 50</p>
+<p>Extra chunk-coordinate padding around the player's normal relevant region when selecting edit records to synchronize.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">NetworkRelevancyPadding</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"8"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-maxnetworkchunkcheckspertick">UVWVBlockEditComponent::MaxNetworkChunkChecksPerTick</h2>
+<p><code>PROPERTY</code> · source line 52</p>
+<p>Maximum chunk-interest checks performed in one synchronization tick.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">MaxNetworkChunkChecksPerTick</span><span class="o">=</span><span class="mi">256</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"4096"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-maxnetworkcellscanspertick">UVWVBlockEditComponent::MaxNetworkCellScansPerTick</h2>
+<p><code>PROPERTY</code> · source line 54</p>
+<p>Maximum edited-cell records scanned during one synchronization tick.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">MaxNetworkCellScansPerTick</span><span class="o">=</span><span class="mi">256</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"64"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"4096"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-receivednetworkrecordcount">UVWVBlockEditComponent::ReceivedNetworkRecordCount</h2>
+<p><code>PROPERTY</code> · source line 56</p>
+<p>Cumulative number of world edit records received by this client component, for synchronization diagnostics.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int64</span><span class="w"> </span><span class="n">ReceivedNetworkRecordCount</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-maxnetworksubscriptioncheckspertick">UVWVBlockEditComponent::MaxNetworkSubscriptionChecksPerTick</h2>
+<p><code>PROPERTY</code> · source line 58</p>
+<p>Maximum subscription-region checks allowed in one tick while rebuilding network interest.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">MaxNetworkSubscriptionChecksPerTick</span><span class="o">=</span><span class="mi">4096</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"65536"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-networksubscriptionbudgetms">UVWVBlockEditComponent::NetworkSubscriptionBudgetMs</h2>
+<p><code>PROPERTY</code> · source line 60</p>
+<p>Soft per-tick time budget in milliseconds for rebuilding the player's edit subscriptions.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">NetworkSubscriptionBudgetMs</span><span class="o">=</span><span class="mf">0.25f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0.01"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"10"</span><span class="p">,</span><span class="n">Units</span><span class="o">=</span><span class="s">"ms"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-bnetworksubscriptionrebuilding">UVWVBlockEditComponent::bNetworkSubscriptionRebuilding</h2>
+<p><code>PROPERTY</code> · source line 62</p>
+<p>True while the component is rebuilding its set of relevant edited chunks.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bNetworkSubscriptionRebuilding</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-lastnetworksubscriptionworkms">UVWVBlockEditComponent::LastNetworkSubscriptionWorkMs</h2>
+<p><code>PROPERTY</code> · source line 64</p>
+<p>Milliseconds spent on the most recent subscription rebuild update.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">LastNetworkSubscriptionWorkMs</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-lastnetworksubscriptionchecks">UVWVBlockEditComponent::LastNetworkSubscriptionChecks</h2>
+<p><code>PROPERTY</code> · source line 66</p>
+<p>Number of subscription checks performed by the most recent update.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">LastNetworkSubscriptionChecks</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-lastrequestfailurereason">UVWVBlockEditComponent::LastRequestFailureReason</h2>
+<p><code>PROPERTY</code> · source line 68</p>
+<p>Explains a zero request ID. Empty after a request is admitted; server decisions use OnBlockEditResult.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FString</span><span class="w"> </span><span class="n">LastRequestFailureReason</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-onblockeditresult">UVWVBlockEditComponent::OnBlockEditResult</h2>
+<p><code>PROPERTY</code> · source line 70</p>
+<p>Raised when a block edit receives its server result, including rejected/prediction-corrected edits.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVWVBlockEditFinished</span><span class="w"> </span><span class="n">OnBlockEditResult</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintAssignable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-onworldsynchronized">UVWVBlockEditComponent::OnWorldSynchronized</h2>
+<p><code>PROPERTY</code> · source line 72</p>
+<p>Raised when the component completes the current edited-world synchronization phase.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVWVWorldSynchronized</span><span class="w"> </span><span class="n">OnWorldSynchronized</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintAssignable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-onworldsyncfailed">UVWVBlockEditComponent::OnWorldSyncFailed</h2>
+<p><code>PROPERTY</code> · source line 74</p>
+<p>Raised when edited-world synchronization fails; inspect the reason before retrying or presenting an error.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVWVWorldSyncFailed</span><span class="w"> </span><span class="n">OnWorldSyncFailed</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintAssignable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-requestblockedit">UVWVBlockEditComponent::RequestBlockEdit</h2>
+<p><code>FUNCTION</code> · source line 76</p>
+<p>Returns a request ID, or zero if no request was admitted locally.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="nf">RequestBlockEdit</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">WorldVoxel</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">BlockId</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bPredict</span><span class="o">=</span><span class="nb">true</span><span class="p">);</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-requestblockeditathit">UVWVBlockEditComponent::RequestBlockEditAtHit</h2>
+<p><code>FUNCTION</code> · source line 78</p>
+<p>Convert a blocking voxel-world hit into a cell and submit a local player edit request. Air targets the hit voxel; placement targets the adjacent voxel. Returns a positive request ID or zero with LastRequestFailureReason; server results arrive through OnBlockEditResult.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="nf">RequestBlockEditAtHit</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FHitResult</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Hit</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">BlockId</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bPredict</span><span class="o">=</span><span class="nb">true</span><span class="p">);</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-restartworldsynchronization">UVWVBlockEditComponent::RestartWorldSynchronization</h2>
+<p><code>FUNCTION</code> · source line 80</p>
+<p>Discard outstanding predictions/requests and reset client sync state so the next component update requests a fresh authoritative edit stream. Does not regenerate the world or erase saved edits.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">RestartWorldSynchronization</span><span class="p">();</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-requestfluidedit">UVWVBlockEditComponent::RequestFluidEdit</h2>
+<p><code>FUNCTION</code> · source line 82</p>
+<p>None removes fluid. Placement creates a full source; no speculative fluid simulation. Results use OnBlockEditResult.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="nf">RequestFluidEdit</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">WorldVoxel</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">FluidId</span><span class="p">);</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-requestfluideditathit">UVWVBlockEditComponent::RequestFluidEditAtHit</h2>
+<p><code>FUNCTION</code> · source line 84</p>
+<p>Convert a blocking voxel-world hit into a fluid edit request. Adjacent selects the cell across the hit face; otherwise edits the hit cell. None clears fluid. Returns a request ID or zero; fluid simulation is not predicted locally.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="nf">RequestFluidEditAtHit</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FHitResult</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Hit</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">FluidId</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bAdjacent</span><span class="o">=</span><span class="nb">true</span><span class="p">);</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvblockeditcomponent-getpendingblockeditcount">UVWVBlockEditComponent::GetPendingBlockEditCount</h2>
+<p><code>FUNCTION</code> · source line 86</p>
+<p>Number of locally admitted block/fluid requests still awaiting an authoritative result or timeout. Includes requests that did not use visual prediction.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="nf">GetPendingBlockEditCount</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintPure</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="delegate-signatures">Delegate signatures</h2>
+<div class="highlight"><pre><span></span><code><span class="n">DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam</span><span class="p">(</span><span class="n">FVWVBlockEditFinished</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVBlockEditResult</span><span class="o">&amp;</span><span class="p">,</span><span class="n">Result</span><span class="p">);</span>
+<span class="n">DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam</span><span class="p">(</span><span class="n">FVWVWorldSynchronized</span><span class="p">,</span><span class="n">AVWVWorldActor</span><span class="o">*</span><span class="p">,</span><span class="n">VoxelWorld</span><span class="p">);</span>
+<span class="n">DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam</span><span class="p">(</span><span class="n">FVWVWorldSyncFailed</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">FString</span><span class="o">&amp;</span><span class="p">,</span><span class="n">Reason</span><span class="p">);</span>
+</code></pre></div>
+<h2 id="header-declarations">Header declarations</h2>
+<p>The complete source includes native helpers and implementation details. Private declarations are not supported public API.</p>
+<details class="info">
+<summary>Expand source header</summary>
+<div class="highlight"><pre><span></span><code><span class="c1">// Copyright 2026 ParallelBeamStudio. All Rights Reserved.</span>
+<span class="cp">#pragma once</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"CoreMinimal.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Components/ActorComponent.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"VWVNetworkTypes.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"VWVBlockEditComponent.generated.h"</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AVWVWorldActor</span><span class="p">;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">APawn</span><span class="p">;</span>
+
+<span class="n">DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam</span><span class="p">(</span><span class="n">FVWVBlockEditFinished</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVBlockEditResult</span><span class="o">&amp;</span><span class="p">,</span><span class="n">Result</span><span class="p">);</span>
+<span class="n">DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam</span><span class="p">(</span><span class="n">FVWVWorldSynchronized</span><span class="p">,</span><span class="n">AVWVWorldActor</span><span class="o">*</span><span class="p">,</span><span class="n">VoxelWorld</span><span class="p">);</span>
+<span class="n">DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam</span><span class="p">(</span><span class="n">FVWVWorldSyncFailed</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">FString</span><span class="o">&amp;</span><span class="p">,</span><span class="n">Reason</span><span class="p">);</span>
+
+<span class="cm">/** Add to a replicated player Pawn or PlayerController Blueprint on both peers.</span>
+<span class="cm"> * Owned RPCs carry requests; world geometry itself is generated locally. */</span>
+<span class="n">UCLASS</span><span class="p">(</span><span class="n">ClassGroup</span><span class="o">=</span><span class="p">(</span><span class="n">Voxel</span><span class="p">),</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">BlueprintSpawnableComponent</span><span class="p">,</span><span class="n">DisplayName</span><span class="o">=</span><span class="s">"VWV Block Edits"</span><span class="p">))</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSRUNTIME_API</span><span class="w"> </span><span class="n">UVWVBlockEditComponent</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UActorComponent</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">GENERATED_BODY</span><span class="p">()</span>
+<span class="cm">/** Initialize replicated player-owned editing/synchronization with bounded admission and delivery budgets. */</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">UVWVBlockEditComponent</span><span class="p">();</span>
+<span class="w">    </span><span class="cm">/** Voxel world this component operates on. Configure explicitly when automatic resolution would be ambiguous. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">AVWVWorldActor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">VoxelWorld</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Automatically resolve a voxel world when no world reference is configured. Prefer an explicit reference when a level has multiple worlds. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bAutoFindWorld</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Allow the owning client to preview accepted local block edits before server confirmation; rejection/correction remains authoritative. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bEnableClientPrediction</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Maximum unconfirmed edit requests retained by this component before admitting more predictions. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"64"</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">MaxPendingRequests</span><span class="o">=</span><span class="mi">32</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Seconds an unconfirmed block prediction may wait before being discarded/corrected. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">PredictionTimeout</span><span class="o">=</span><span class="mf">5.f</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Maximum distance in centimeters from the actual player viewpoint to an edit target. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Server Validation"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0"</span><span class="p">,</span><span class="n">Units</span><span class="o">=</span><span class="s">"cm"</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">MaxEditDistance</span><span class="o">=</span><span class="mf">800.f</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Require an unobstructed server-side line of sight to the requested target in addition to distance checks. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Server Validation"</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bRequireLineOfSight</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Require a neighboring solid/supporting cell when placing a new block. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Server Validation"</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bRequirePlacementSupport</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Sustained edit/request admission limit per second, used to bound server request work. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Server Validation"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"120"</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">MaxRequestsPerSecond</span><span class="o">=</span><span class="mf">20.f</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Additional token capacity allowing a short burst of edit requests above the sustained rate. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Server Validation"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"32"</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">RequestBurst</span><span class="o">=</span><span class="mi">8</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Whether initial edited-world synchronization has caught up. Later edits or changes of interest can still require more updates. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bWorldSynchronized</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Server settings. Derives a 3D interest box from the authoritative pawn and world streaming radii. */</span>
+<span class="w"> </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditDefaultsOnly</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bUseChunkRelevancy</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Extra chunk-coordinate padding around the player's normal relevant region when selecting edit records to synchronize. */</span>
+<span class="w"> </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"8"</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">NetworkRelevancyPadding</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Maximum chunk-interest checks performed in one synchronization tick. */</span>
+<span class="w"> </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"4096"</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">MaxNetworkChunkChecksPerTick</span><span class="o">=</span><span class="mi">256</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Maximum edited-cell records scanned during one synchronization tick. */</span>
+<span class="w"> </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"64"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"4096"</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">MaxNetworkCellScansPerTick</span><span class="o">=</span><span class="mi">256</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Cumulative number of world edit records received by this client component, for synchronization diagnostics. */</span>
+<span class="w"> </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">)</span><span class="w"> </span><span class="n">int64</span><span class="w"> </span><span class="n">ReceivedNetworkRecordCount</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Maximum subscription-region checks allowed in one tick while rebuilding network interest. */</span>
+<span class="w"> </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"65536"</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">MaxNetworkSubscriptionChecksPerTick</span><span class="o">=</span><span class="mi">4096</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Soft per-tick time budget in milliseconds for rebuilding the player's edit subscriptions. */</span>
+<span class="w"> </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0.01"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"10"</span><span class="p">,</span><span class="n">Units</span><span class="o">=</span><span class="s">"ms"</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">NetworkSubscriptionBudgetMs</span><span class="o">=</span><span class="mf">0.25f</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** True while the component is rebuilding its set of relevant edited chunks. */</span>
+<span class="w"> </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bNetworkSubscriptionRebuilding</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Milliseconds spent on the most recent subscription rebuild update. */</span>
+<span class="w"> </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">)</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">LastNetworkSubscriptionWorkMs</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Number of subscription checks performed by the most recent update. */</span>
+<span class="w"> </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Relevancy"</span><span class="p">)</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">LastNetworkSubscriptionChecks</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Explains a zero request ID. Empty after a request is admitted; server decisions use OnBlockEditResult. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Transient</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="n">FString</span><span class="w"> </span><span class="n">LastRequestFailureReason</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Raised when a block edit receives its server result, including rejected/prediction-corrected edits. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintAssignable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="n">FVWVBlockEditFinished</span><span class="w"> </span><span class="n">OnBlockEditResult</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Raised when the component completes the current edited-world synchronization phase. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintAssignable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="n">FVWVWorldSynchronized</span><span class="w"> </span><span class="n">OnWorldSynchronized</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Raised when edited-world synchronization fails; inspect the reason before retrying or presenting an error. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">BlueprintAssignable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="n">FVWVWorldSyncFailed</span><span class="w"> </span><span class="n">OnWorldSyncFailed</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Returns a request ID, or zero if no request was admitted locally. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">RequestBlockEdit</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">WorldVoxel</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">BlockId</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bPredict</span><span class="o">=</span><span class="nb">true</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Convert a blocking voxel-world hit into a cell and submit a local player edit request. Air targets the hit voxel; placement targets the adjacent voxel. Returns a positive request ID or zero with LastRequestFailureReason; server results arrive through OnBlockEditResult. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">RequestBlockEditAtHit</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FHitResult</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Hit</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">BlockId</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bPredict</span><span class="o">=</span><span class="nb">true</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Discard outstanding predictions/requests and reset client sync state so the next component update requests a fresh authoritative edit stream. Does not regenerate the world or erase saved edits. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">RestartWorldSynchronization</span><span class="p">();</span>
+<span class="w">    </span><span class="cm">/** None removes fluid. Placement creates a full source; no speculative fluid simulation. Results use OnBlockEditResult. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">RequestFluidEdit</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">WorldVoxel</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">FluidId</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Convert a blocking voxel-world hit into a fluid edit request. Adjacent selects the cell across the hit face; otherwise edits the hit cell. None clears fluid. Returns a request ID or zero; fluid simulation is not predicted locally. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintCallable</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">RequestFluidEditAtHit</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FHitResult</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Hit</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">FluidId</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bAdjacent</span><span class="o">=</span><span class="nb">true</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Number of locally admitted block/fluid requests still awaiting an authoritative result or timeout. Includes requests that did not use visual prediction. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">BlueprintPure</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Network Editing"</span><span class="p">)</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">GetPendingBlockEditCount</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="k">return</span><span class="w"> </span><span class="n">PendingRequests</span><span class="p">.</span><span class="n">Num</span><span class="p">();}</span>
+<span class="k">protected</span><span class="o">:</span>
+<span class="w">    </span><span class="cm">/** Advance local request timeouts or server batches and bounded interest-subscription work. */</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">TickComponent</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">DeltaTime</span><span class="p">,</span><span class="n">ELevelTick</span><span class="w"> </span><span class="n">TickType</span><span class="p">,</span><span class="n">FActorComponentTickFunction</span><span class="o">*</span><span class="w"> </span><span class="n">ThisTickFunction</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Cancel outstanding requests/predictions and report disconnection before shutdown. */</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">EndPlay</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">EEndPlayReason</span><span class="o">::</span><span class="n">Type</span><span class="w"> </span><span class="n">EndPlayReason</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="k">friend</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">FVWVNetworkPerformanceProbe</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Validate local admission, submit a block/fluid intent and optionally preview a block; return zero with a local failure reason on rejection. */</span>
+<span class="w">    </span><span class="n">int32</span><span class="w"> </span><span class="nf">RequestEdit</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">Id</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bPredict</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bFluid</span><span class="p">);</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">FPendingEdit</span><span class="w"> </span><span class="p">{</span><span class="n">TWeakObjectPtr</span><span class="o">&lt;</span><span class="n">AVWVWorldActor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">World</span><span class="p">;</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">;</span><span class="n">FGuid</span><span class="w"> </span><span class="n">Generation</span><span class="p">;</span><span class="kt">bool</span><span class="w"> </span><span class="n">bPredicted</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span><span class="kt">double</span><span class="w"> </span><span class="n">SentAt</span><span class="o">=</span><span class="mi">0</span><span class="p">;};</span>
+<span class="w">    </span><span class="cm">/** Locally admitted request IDs mapped to world/cell/generation, prediction flag and send timestamp until resolution/timeout. */</span>
+<span class="w">    </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">int32</span><span class="p">,</span><span class="n">FPendingEdit</span><span class="o">&gt;</span><span class="w"> </span><span class="n">PendingRequests</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Monotonic locally assigned request sequence and last sequence admitted by the server respectively. */</span>
+<span class="w">    </span><span class="n">int32</span><span class="w"> </span><span class="n">NextRequestId</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">LastServerRequestId</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** World-resolution retry, server token refill and next sync-request deadlines in world seconds. */</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">NextWorldRetry</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">ServerTokenTime</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">NextSyncRequest</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Available edit rate-limit tokens, refilled according to sustained rate and burst capacity. */</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">ServerTokens</span><span class="o">=</span><span class="mi">8</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Authoritative generation and delivery session currently accepted by the owning client. */</span>
+<span class="w">    </span><span class="n">FGuid</span><span class="w"> </span><span class="n">ClientSyncGeneration</span><span class="p">,</span><span class="n">ClientSyncSession</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Whether client synchronization failed and awaits an explicit restart. */</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">bSyncFailed</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Weak reference to the authoritative voxel world served by this synchronization session. */</span>
+<span class="w">    </span><span class="n">TWeakObjectPtr</span><span class="o">&lt;</span><span class="n">AVWVWorldActor</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ServerSyncWorld</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Generation and session identifiers attached to outgoing edit batches. */</span>
+<span class="w">    </span><span class="n">FGuid</span><span class="w"> </span><span class="n">ServerSyncGeneration</span><span class="p">,</span><span class="n">ServerSyncSession</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Snapshot length/cursor and next/outstanding delivery sequence for acknowledged batching. */</span>
+<span class="w">    </span><span class="n">int32</span><span class="w"> </span><span class="n">SnapshotCount</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">SnapshotCursor</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">NextBatchSequence</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">WaitingBatchSequence</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Snapshot cursor to adopt only after the matching batch acknowledgement. */</span>
+<span class="w">    </span><span class="n">int32</span><span class="w"> </span><span class="n">WaitingSnapshotCursor</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Current and acknowledgement-pending authoritative journal watermarks. */</span>
+<span class="w">    </span><span class="n">int64</span><span class="w"> </span><span class="n">JournalCursor</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">WaitingJournalCursor</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Initial snapshot/delivery-ack/catch-up event flags for this server session. */</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">bSnapshotPhase</span><span class="o">=</span><span class="nb">false</span><span class="p">,</span><span class="n">bWaitingBatch</span><span class="o">=</span><span class="nb">false</span><span class="p">,</span><span class="n">bInitialSyncReported</span><span class="o">=</span><span class="nb">false</span><span class="p">,</span><span class="n">bWaitingCaughtUp</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** World seconds when the outstanding reliable batch was sent, used for timeout recovery. */</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">BatchSentAt</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Resolve the owner pawn or owning Player Controller pawn, or null without a valid player. */</span>
+<span class="w">    </span><span class="n">APawn</span><span class="o">*</span><span class="w"> </span><span class="nf">PlayerPawn</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Test local controller/pawn ownership permitted to originate edit requests. */</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IsLocalPlayer</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Undo predictions and broadcast a terminal result with Reason for every outstanding request. */</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">CancelPendingEdits</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FString</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Reason</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Advance the acknowledged snapshot/journal stream with session and timeout checks. */</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">SendServerBatch</span><span class="p">();</span>
+<span class="w"> </span><span class="cm">/** Send the next bounded authoritative batch for relevant edited-chunk subscriptions. */</span>
+<span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">SendRelevantChunkBatch</span><span class="p">();</span>
+<span class="w">    </span><span class="cm">/** Incrementally rebuild subscriptions from authoritative pawn interests within check/time budgets. */</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">RefreshRelevantChunks</span><span class="p">();</span>
+<span class="w"> </span><span class="cm">/** Clear subscriptions, staging cursors and delivery diagnostics after a session/generation change. */</span>
+<span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ResetChunkDelivery</span><span class="p">();</span>
+<span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">FChunkDelivery</span><span class="w"> </span><span class="p">{</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">Chunk</span><span class="p">;</span><span class="n">int64</span><span class="w"> </span><span class="n">AckRevision</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">Watermark</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">int32</span><span class="w"> </span><span class="n">Cursor</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">Count</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="kt">bool</span><span class="w"> </span><span class="n">bScanning</span><span class="o">=</span><span class="nb">false</span><span class="p">;};</span>
+<span class="w"> </span><span class="cm">/** Current per-chunk acknowledged revision, scan cursor and delivery watermark state. */</span>
+<span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FChunkDelivery</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ChunkDelivery</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Inclusive current authoritative chunk-interest bounds. */</span>
+<span class="w"> </span><span class="n">FIntVector</span><span class="w"> </span><span class="n">InterestMin</span><span class="p">,</span><span class="n">InterestMax</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Interest/pawn validity, clean-cycle tracking and a pending interest-change notice respectively. */</span>
+<span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bInterestInitialized</span><span class="o">=</span><span class="nb">false</span><span class="p">,</span><span class="n">bHadInterestPawn</span><span class="o">=</span><span class="nb">false</span><span class="p">,</span><span class="n">bCleanChunkCycle</span><span class="o">=</span><span class="nb">true</span><span class="p">,</span><span class="n">bPendingInterestNotice</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Known server edited-chunk index length and next subscription delivery cursor. */</span>
+<span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">KnownEditedChunkCount</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">NextDeliveryChunk</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Chunk key to current delivery-state index for local incremental lookups. */</span>
+<span class="w"> </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FIntVector</span><span class="p">,</span><span class="n">int32</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ChunkDeliveryIndices</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Staged subscription delivery states built across ticks before publication. */</span>
+<span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FChunkDelivery</span><span class="o">&gt;</span><span class="w"> </span><span class="n">BuildingDelivery</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Chunk key to staged subscription index while a rebuild is in progress. */</span>
+<span class="w"> </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FIntVector</span><span class="p">,</span><span class="n">int32</span><span class="o">&gt;</span><span class="w"> </span><span class="n">BuildingIndices</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Inclusive staged interest bounds; changes restart incompatible staging work. */</span>
+<span class="w"> </span><span class="n">FIntVector</span><span class="w"> </span><span class="n">BuildingMin</span><span class="p">,</span><span class="n">BuildingMax</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Staged pawn availability and whether staged subscriptions require catch-up delivery. */</span>
+<span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bBuildingHasPawn</span><span class="o">=</span><span class="nb">false</span><span class="p">,</span><span class="n">bBuildingCatchup</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Next 3D region cell and total scan volume for bounded subscription construction. */</span>
+<span class="w"> </span><span class="n">int64</span><span class="w"> </span><span class="n">BuildingCell</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">BuildingVolume</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Next/target index in the server edited-chunk key list for incremental discovery. */</span>
+<span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">BuildingKeyCursor</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">BuildingKeyTarget</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Reliable owner-to-server RPC that validates the world/generation and starts a fresh edited-world synchronization session. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">Server</span><span class="p">,</span><span class="n">Reliable</span><span class="p">)</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">ServerBeginWorldSync</span><span class="p">(</span><span class="n">AVWVWorldActor</span><span class="o">*</span><span class="w"> </span><span class="n">World</span><span class="p">,</span><span class="n">FGuid</span><span class="w"> </span><span class="n">Generation</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Reliable server-to-owning-client RPC carrying one ordered authoritative edit batch and catch-up/interest flags for the current generation and session. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">Client</span><span class="p">,</span><span class="n">Reliable</span><span class="p">)</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">ClientReceiveBlockBatch</span><span class="p">(</span><span class="n">AVWVWorldActor</span><span class="o">*</span><span class="w"> </span><span class="n">World</span><span class="p">,</span><span class="n">FGuid</span><span class="w"> </span><span class="n">Generation</span><span class="p">,</span><span class="n">FGuid</span><span class="w"> </span><span class="n">Session</span><span class="p">,</span><span class="n">int32</span><span class="w"> </span><span class="n">Sequence</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVNetworkBlockState</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">States</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bCaughtUp</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bInterestChanged</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Reliable owner-to-server acknowledgement of one session sequence. Advances delivery only when the client successfully applied the matching batch. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">Server</span><span class="p">,</span><span class="n">Reliable</span><span class="p">)</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">ServerAcknowledgeBlockBatch</span><span class="p">(</span><span class="n">FGuid</span><span class="w"> </span><span class="n">Session</span><span class="p">,</span><span class="n">int32</span><span class="w"> </span><span class="n">Sequence</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bApplied</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Reliable server-to-owning-client request to reset synchronization for the specified generation; stale-generation restart requests are ignored. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">Client</span><span class="p">,</span><span class="n">Reliable</span><span class="p">)</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">ClientRestartWorldSync</span><span class="p">(</span><span class="n">FGuid</span><span class="w"> </span><span class="n">Generation</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Reliable owner-to-server block/fluid edit request, validated for generation, monotonic request ID, rate, reach, visibility, support and gameplay permissions before application. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">Server</span><span class="p">,</span><span class="n">Reliable</span><span class="p">)</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">ServerRequestBlockEdit</span><span class="p">(</span><span class="n">AVWVWorldActor</span><span class="o">*</span><span class="w"> </span><span class="n">World</span><span class="p">,</span><span class="n">FGuid</span><span class="w"> </span><span class="n">Generation</span><span class="p">,</span><span class="n">int32</span><span class="w"> </span><span class="n">RequestId</span><span class="p">,</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">BlockId</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bFluid</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Reliable server-to-owning-client result/correction for one edit request. Reconciles prediction and applies supplied authoritative state when available. */</span>
+<span class="w">    </span><span class="n">UFUNCTION</span><span class="p">(</span><span class="n">Client</span><span class="p">,</span><span class="n">Reliable</span><span class="p">)</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">ClientReceiveEditResult</span><span class="p">(</span><span class="n">AVWVWorldActor</span><span class="o">*</span><span class="w"> </span><span class="n">World</span><span class="p">,</span><span class="n">FGuid</span><span class="w"> </span><span class="n">Generation</span><span class="p">,</span><span class="n">int32</span><span class="w"> </span><span class="n">RequestId</span><span class="p">,</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bAccepted</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">FString</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Reason</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bHasState</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVNetworkBlockState</span><span class="o">&amp;</span><span class="w"> </span><span class="n">State</span><span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 ParallelBeamStudio. All Rights Reserved.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.indexes","search.suggest","search.highlight","content.code.copy"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

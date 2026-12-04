@@ -1,0 +1,4481 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guides, procedural examples and Blueprint&#x2f;C++ API reference for Ultimate Voxel Worlds">
+      
+      
+        <meta name="author" content="ParallelBeamStudio">
+      
+      
+        <link rel="canonical" href="https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/reference/editor/vwvgrapheditortypes/">
+      
+      
+      
+      
+        <link rel="prev" href="../vwvblockdistributiongraphassettypeactions/">
+      
+      
+        <link rel="next" href="../vwvminimapexamplebuilder/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>VWVGraphEditorTypes - Ultimate Voxel Worlds</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Ultimate Voxel Worlds" class="md-header__button md-logo" aria-label="Ultimate Voxel Worlds" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ultimate Voxel Worlds
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VWVGraphEditorTypes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="cyan"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guides/getting-started/" class="md-tabs__link">
+          
+  
+  Start here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guides/biome-graph/" class="md-tabs__link">
+          
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../examples/" class="md-tabs__link">
+          
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Ultimate Voxel Worlds" class="md-nav__button md-logo" aria-label="Ultimate Voxel Worlds" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Ultimate Voxel Worlds
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start here
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Start here
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Integration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../integration/cpp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  C++ setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../integration/status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Version and validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Limitations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/biome-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biome Graph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/shorelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shorelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/feature-designer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature Designer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/feature-actors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature Actors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/trees-and-villages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trees And Villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/mesh-decorations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mesh Decorations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/placement-occupancy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Placement Occupancy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Flow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-reactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Reactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-interaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Interaction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Networking
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multiplayer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/network-relevancy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Network Relevancy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/world-saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World Saving
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/startup-preload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Startup Preload
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/minimap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minimap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/world-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World Data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/chunk-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chunk Streaming
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/streaming-budgets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Streaming Budgets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/water-material/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Water Material
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sky
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/clouds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Clouds
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/ray-tracing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ray Tracing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/underground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Underground
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/settlements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trees and villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/underground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Caves and ores
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/fluids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Water and lava
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multiplayer edits
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Saving changes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graph-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Graph operations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runtime
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Runtime
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/ultimatevoxelworldsruntime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UltimateVoxelWorldsRuntime
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvbiomedefinition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBiomeDefinition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvbiometerrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBiomeTerrain
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvblockdefinition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockDefinition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvblockdistributiongraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockDistributionGraph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvblockeditcomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockEditComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvbuoyancycomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBuoyancyComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvcavegeneration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVCaveGeneration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvchunkcoordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkCoordinates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvchunkmesher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkMesher
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvchunkpriority/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkPriority
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvchunkworkscheduler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkWorkScheduler
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvconnectedwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVConnectedWater
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvfeatureactorcomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureActorComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvfeatureactorpersistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureActorPersistence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvfeaturecandidatecache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureCandidateCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvfeatureshapeasset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureShapeAsset
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvfluiddefinition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidDefinition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvfluideditmeshcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidEditMeshCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvfluidinteractioncomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidInteractionComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvfluidinteractiontypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidInteractionTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvfluidreactionrule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidReactionRule
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvmeshcommitbatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMeshCommitBatch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvmeshdecoration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMeshDecoration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvmeshupdatesafety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMeshUpdateSafety
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvminimapcomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMinimapComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvminimapdata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMinimapData
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvnetworktypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVNetworkTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvoceancaveconnectivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVOceanCaveConnectivity
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvoceanopeningcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVOceanOpeningCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvoceanrefreshpolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVOceanRefreshPolicy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvplayereditpolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVPlayerEditPolicy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvretainedterraincomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVRetainedTerrainComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvsurfacespawnsearch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVSurfaceSpawnSearch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvterraineditmeshcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVTerrainEditMeshCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvundergroundfieldcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVUndergroundFieldCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvundergroundgeneration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVUndergroundGeneration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvundergroundwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVUndergroundWater
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvwatergeneration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWaterGeneration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvworldactor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldActor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvworldchangessavegame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldChangesSaveGame
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvworlddatacache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldDataCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvworldgraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGraph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runtime/vwvworldsavetypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldSaveTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Editor
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Editor
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ultimatevoxelworldseditor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UltimateVoxelWorldsEditor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvblockdistributiongraphassettypeactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockDistributionGraphAssetTypeActions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVGraphEditorTypes
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVGraphEditorTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-vector3value" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Vector3Value
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-contextid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::ContextId
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Shape
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-op" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Op
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-biome" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Biome
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-texture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Texture
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-texturechannel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::TextureChannel
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-textureorigin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::TextureOrigin
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-textureworldsize" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::TextureWorldSize
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-btexturetile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::bTextureTile
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-frequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Frequency
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-amplitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Amplitude
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-seedoffset" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::SeedOffset
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-octaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Octaves
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-lacunarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Lacunarity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Persistence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-valuea" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::ValueA
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-valueb" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::ValueB
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-valuec" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::ValueC
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-valued" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::ValueD
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-vectorvalue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::VectorValue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-addvalue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::AddValue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphschema" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphSchema
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#header-declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Header declarations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvminimapexamplebuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMinimapExampleBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvsharedemobuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVShareDemoBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldgenerationprofileassettypeactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGenerationProfileAssetTypeActions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldgraphassettypeactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGraphAssetTypeActions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldgraphfactory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGraphFactory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-vector3value" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Vector3Value
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-contextid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::ContextId
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Shape
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-op" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Op
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-biome" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Biome
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-texture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Texture
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-texturechannel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::TextureChannel
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-textureorigin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::TextureOrigin
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-textureworldsize" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::TextureWorldSize
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-btexturetile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::bTextureTile
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-frequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Frequency
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-amplitude" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Amplitude
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-seedoffset" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::SeedOffset
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-octaves" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Octaves
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-lacunarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Lacunarity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-persistence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::Persistence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-valuea" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::ValueA
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-valueb" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::ValueB
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-valuec" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::ValueC
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-valued" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::ValueD
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-vectorvalue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::VectorValue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphnode-addvalue" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphNode::AddValue
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvedgraphschema" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVEdGraphSchema
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#header-declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Header declarations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="vwvgrapheditortypes">VWVGraphEditorTypes</h1>
+<p><strong>Module:</strong> <code>UltimateVoxelWorldsEditor</code> · <strong>Header:</strong> <code>VWVGraphEditorTypes.h</code></p>
+<p><a href="../../headers/editor/VWVGraphEditorTypes.h">Download exact header</a></p>
+<p>Reflected entries below are public declarations. Editor APIs require an editor module; do not include them in packaged runtime code.</p>
+<h2 id="uvwvedgraph">UVWVEdGraph</h2>
+<p><code>CLASS</code> · source line 11</p>
+<p>No source description is supplied. Consult the declaration and implementation before use.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSEDITOR_API</span><span class="w"> </span><span class="n">UVWVEdGraph</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UEdGraph</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UCLASS</span><span class="p">()</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode">UVWVEdGraphNode</h2>
+<p><code>CLASS</code> · source line 14</p>
+<p>No source description is supplied. Consult the declaration and implementation before use.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSEDITOR_API</span><span class="w"> </span><span class="n">UVWVEdGraphNode</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UEdGraphNode</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UCLASS</span><span class="p">()</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-vector3value">UVWVEdGraphNode::Vector3Value</h2>
+<p><code>PROPERTY</code> · source line 20</p>
+<p>Three-dimensional constant/parameter read by the selected graph operation. Its coordinate interpretation follows that operation.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVector</span><span class="w"> </span><span class="n">Vector3Value</span><span class="o">=</span><span class="n">FVector</span><span class="o">::</span><span class="n">ZeroVector</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"3D"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::ConstantVector3D"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-contextid">UVWVEdGraphNode::ContextId</h2>
+<p><code>PROPERTY</code> · source line 22</p>
+<p>Named context or biome identifier used by the selected graph operation; must match the identity that operation expects.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FName</span><span class="w"> </span><span class="n">ContextId</span><span class="o">=</span><span class="n">NAME_None</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Region"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::SurfaceBiomeMask || Op == EVWVGraphOp::UndergroundBiomeMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-shape">UVWVEdGraphNode::Shape</h2>
+<p><code>PROPERTY</code> · source line 24</p>
+<p>Parameters of the bounded procedural cave/ore shape used by this graph operation, with distances in voxels.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVWVGraphShapeSettings</span><span class="w"> </span><span class="n">Shape</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Regional Shape"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TunnelNetwork || Op == EVWVGraphOp::LargeChamber || Op == EVWVGraphOp::VerticalShaft || Op == EVWVGraphOp::UndergroundRavine || Op == EVWVGraphOp::NoiseCavities || Op == EVWVGraphOp::OreVein || Op == EVWVGraphOp::OreCluster"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-op">UVWVEdGraphNode::Op</h2>
+<p><code>PROPERTY</code> · source line 25</p>
+<p>Selects the calculation this node performs and determines its input and output pins.</p>
+<div class="highlight"><pre><span></span><code><span class="n">EVWVGraphOp</span><span class="w"> </span><span class="n">Op</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EVWVGraphOp</span><span class="o">::</span><span class="n">ConstantFloat</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Node"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Selects the calculation this node performs and determines its input and output pins."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-biome">UVWVEdGraphNode::Biome</h2>
+<p><code>PROPERTY</code> · source line 26</p>
+<p>Biome Data Asset for a Biome node; fallback biome for Biomes Output when all branch weights are zero.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBiomeDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Biome</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Biome"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::BiomeReference || Op == EVWVGraphOp::BiomesOutput"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Biome Data Asset for a Biome node; fallback biome for Biomes Output when all branch weights are zero."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-texture">UVWVEdGraphNode::Texture</h2>
+<p><code>PROPERTY</code> · source line 28</p>
+<p>Source texture baked into a CPU-sampled mask when this graph is compiled; runtime generation does not read GPU texture pixels.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UTexture2D</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Texture</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Texture Mask"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TextureMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-texturechannel">UVWVEdGraphNode::TextureChannel</h2>
+<p><code>PROPERTY</code> · source line 30</p>
+<p>Texture channel converted into scalar mask samples during graph compilation.</p>
+<div class="highlight"><pre><span></span><code><span class="n">EVWVTextureMaskChannel</span><span class="w"> </span><span class="n">TextureChannel</span><span class="o">=</span><span class="n">EVWVTextureMaskChannel</span><span class="o">::</span><span class="n">Red</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Texture Mask"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TextureMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-textureorigin">UVWVEdGraphNode::TextureOrigin</h2>
+<p><code>PROPERTY</code> · source line 31</p>
+<p>Voxel XY position of the texture's lower UV corner.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVector2D</span><span class="w"> </span><span class="n">TextureOrigin</span><span class="o">=</span><span class="n">FVector2D</span><span class="o">::</span><span class="n">ZeroVector</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Texture Mask"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TextureMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Voxel XY position of the texture's lower UV corner."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-textureworldsize">UVWVEdGraphNode::TextureWorldSize</h2>
+<p><code>PROPERTY</code> · source line 32</p>
+<p>Texture coverage in voxel XY. Source pixels are baked into the graph at compile time.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVector2D</span><span class="w"> </span><span class="n">TextureWorldSize</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mf">256.0</span><span class="p">,</span><span class="mf">256.0</span><span class="p">);</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Texture Mask"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TextureMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">,</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0.001"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Texture coverage in voxel XY. Source pixels are baked into the graph at compile time."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-btexturetile">UVWVEdGraphNode::bTextureTile</h2>
+<p><code>PROPERTY</code> · source line 34</p>
+<p>Repeat the mask outside its authored footprint instead of clamping to its edges.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bTextureTile</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Texture Mask"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TextureMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-frequency">UVWVEdGraphNode::Frequency</h2>
+<p><code>PROPERTY</code> · source line 35</p>
+<p>Scales world coordinates before noise sampling. Higher frequency creates smaller, more frequent features.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Scales world coordinates before noise sampling. Higher frequency creates smaller, more frequent features."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::PerlinNoise || Op == EVWVGraphOp::ValueNoise || Op == EVWVGraphOp::RidgedNoise || Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::CellularNoise || Op == EVWVGraphOp::DomainWarp || Op == EVWVGraphOp::PerlinNoise3D || Op == EVWVGraphOp::ValueNoise3D || Op == EVWVGraphOp::RidgedNoise3D || Op == EVWVGraphOp::FractalNoise3D || Op == EVWVGraphOp::CellularNoise3D || Op == EVWVGraphOp::DomainWarp3D || Op == EVWVGraphOp::NoiseCavities"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-amplitude">UVWVEdGraphNode::Amplitude</h2>
+<p><code>PROPERTY</code> · source line 36</p>
+<p>Scales the sampled noise value before it reaches the output.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">Amplitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">16.0f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Scales the sampled noise value before it reaches the output."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::PerlinNoise || Op == EVWVGraphOp::ValueNoise || Op == EVWVGraphOp::RidgedNoise || Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::CellularNoise || Op == EVWVGraphOp::DomainWarp || Op == EVWVGraphOp::PerlinNoise3D || Op == EVWVGraphOp::ValueNoise3D || Op == EVWVGraphOp::RidgedNoise3D || Op == EVWVGraphOp::FractalNoise3D || Op == EVWVGraphOp::CellularNoise3D || Op == EVWVGraphOp::DomainWarp3D || Op == EVWVGraphOp::NoiseCavities"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-seedoffset">UVWVEdGraphNode::SeedOffset</h2>
+<p><code>PROPERTY</code> · source line 37</p>
+<p>Added to the world seed for this node, allowing its noise pattern to vary independently.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">SeedOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Added to the world seed for this node, allowing its noise pattern to vary independently."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::PerlinNoise || Op == EVWVGraphOp::ValueNoise || Op == EVWVGraphOp::RidgedNoise || Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::CellularNoise || Op == EVWVGraphOp::DomainWarp || Op == EVWVGraphOp::PerlinNoise3D || Op == EVWVGraphOp::ValueNoise3D || Op == EVWVGraphOp::RidgedNoise3D || Op == EVWVGraphOp::FractalNoise3D || Op == EVWVGraphOp::CellularNoise3D || Op == EVWVGraphOp::DomainWarp3D || Op == EVWVGraphOp::NoiseCavities || Op == EVWVGraphOp::TunnelNetwork || Op == EVWVGraphOp::LargeChamber || Op == EVWVGraphOp::VerticalShaft || Op == EVWVGraphOp::UndergroundRavine || Op == EVWVGraphOp::OreVein || Op == EVWVGraphOp::OreCluster"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-octaves">UVWVEdGraphNode::Octaves</h2>
+<p><code>PROPERTY</code> · source line 38</p>
+<p>Number of noise layers combined to form the fractal. More layers add detail and cost more to evaluate.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">Octaves</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Number of noise layers combined to form the fractal. More layers add detail and cost more to evaluate."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::FractalNoise3D"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-lacunarity">UVWVEdGraphNode::Lacunarity</h2>
+<p><code>PROPERTY</code> · source line 39</p>
+<p>Frequency multiplier applied to each successive fractal layer.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">Lacunarity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Frequency multiplier applied to each successive fractal layer."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::FractalNoise3D"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-persistence">UVWVEdGraphNode::Persistence</h2>
+<p><code>PROPERTY</code> · source line 40</p>
+<p>Amplitude multiplier applied to each successive fractal layer.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">Persistence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Amplitude multiplier applied to each successive fractal layer."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::FractalNoise3D"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-valuea">UVWVEdGraphNode::ValueA</h2>
+<p><code>PROPERTY</code> · source line 41</p>
+<p>Primary scalar parameter: constant value, lower bound, input minimum, or threshold depending on the operation.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">ValueA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Primary scalar parameter: constant value, lower bound, input minimum, or threshold depending on the operation."</span><span class="p">,</span><span class="w"> </span><span class="n">DisplayName</span><span class="o">=</span><span class="s">"Value / Threshold / Input Minimum"</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::ConstantFloat || Op == EVWVGraphOp::Clamp || Op == EVWVGraphOp::Remap || Op == EVWVGraphOp::SmoothStep || Op == EVWVGraphOp::HeightThreshold || Op == EVWVGraphOp::NoiseThreshold || Op == EVWVGraphOp::SmoothMask || Op == EVWVGraphOp::CurveRemap || Op == EVWVGraphOp::OceanRegionMask || Op == EVWVGraphOp::WaterRegionMask || Op == EVWVGraphOp::LakeRegion || Op == EVWVGraphOp::DepthMask || Op == EVWVGraphOp::SurfaceDistanceMask || Op == EVWVGraphOp::SmoothUnion || Op == EVWVGraphOp::SmoothSubtraction"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-valueb">UVWVEdGraphNode::ValueB</h2>
+<p><code>PROPERTY</code> · source line 42</p>
+<p>Secondary scalar parameter: upper bound, input maximum, smooth-step edge, or mask transition width depending on the operation.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">ValueB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Secondary scalar parameter: upper bound, input maximum, smooth-step edge, or mask transition width depending on the operation."</span><span class="p">,</span><span class="w"> </span><span class="n">DisplayName</span><span class="o">=</span><span class="s">"Upper Bound / Transition Width"</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::Clamp || Op == EVWVGraphOp::Remap || Op == EVWVGraphOp::SmoothStep || Op == EVWVGraphOp::SmoothMask || Op == EVWVGraphOp::CurveRemap || Op == EVWVGraphOp::DomainWarp || Op == EVWVGraphOp::OceanRegionMask || Op == EVWVGraphOp::WaterRegionMask || Op == EVWVGraphOp::LakeRegion || Op == EVWVGraphOp::DepthMask || Op == EVWVGraphOp::SurfaceDistanceMask || Op == EVWVGraphOp::SmoothUnion || Op == EVWVGraphOp::SmoothSubtraction"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-valuec">UVWVEdGraphNode::ValueC</h2>
+<p><code>PROPERTY</code> · source line 43</p>
+<p>Additional scalar parameter: output minimum or warp sampling frequency depending on the operation.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">ValueC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Additional scalar parameter: output minimum or warp sampling frequency depending on the operation."</span><span class="p">,</span><span class="w"> </span><span class="n">DisplayName</span><span class="o">=</span><span class="s">"Output Minimum / Warp Frequency"</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::Remap || Op == EVWVGraphOp::CurveRemap || Op == EVWVGraphOp::DomainWarp || Op == EVWVGraphOp::DomainWarp3D || Op == EVWVGraphOp::DepthMask || Op == EVWVGraphOp::SurfaceDistanceMask"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-valued">UVWVEdGraphNode::ValueD</h2>
+<p><code>PROPERTY</code> · source line 44</p>
+<p>Output maximum for Remap and Curve Remap operations.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">ValueD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Output maximum for Remap and Curve Remap operations."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::Remap || Op == EVWVGraphOp::CurveRemap"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-vectorvalue">UVWVEdGraphNode::VectorValue</h2>
+<p><code>PROPERTY</code> · source line 45</p>
+<p>Constant X and Y vector output for a Constant Vector 2D node.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVector2D</span><span class="w"> </span><span class="n">VectorValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FVector2D</span><span class="o">::</span><span class="n">ZeroVector</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Constant X and Y vector output for a Constant Vector 2D node."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::ConstantVector2D"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphnode-addvalue">UVWVEdGraphNode::AddValue</h2>
+<p><code>PROPERTY</code> · source line 46</p>
+<p>Constant added to the connected input value.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">AddValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Constant added to the connected input value."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::Add"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">,</span><span class="w"> </span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"-1000000"</span><span class="p">,</span><span class="w"> </span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"1000000"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvedgraphschema">UVWVEdGraphSchema</h2>
+<p><code>CLASS</code> · source line 61</p>
+<p>No source description is supplied. Consult the declaration and implementation before use.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSEDITOR_API</span><span class="w"> </span><span class="n">UVWVEdGraphSchema</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UEdGraphSchema</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UCLASS</span><span class="p">()</span>
+</code></pre></div>
+</details>
+<h2 id="header-declarations">Header declarations</h2>
+<p>The complete source includes native helpers and implementation details. Private declarations are not supported public API.</p>
+<details class="info">
+<summary>Expand source header</summary>
+<div class="highlight"><pre><span></span><code><span class="c1">// Copyright 2026 ParallelBeamStudio. All Rights Reserved.</span>
+<span class="cp">#pragma once</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"CoreMinimal.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"EdGraph/EdGraph.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"EdGraph/EdGraphNode.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"EdGraph/EdGraphSchema.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"VWVWorldGraph.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"VWVGraphEditorTypes.generated.h"</span>
+
+<span class="n">UCLASS</span><span class="p">()</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSEDITOR_API</span><span class="w"> </span><span class="n">UVWVEdGraph</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UEdGraph</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">GENERATED_BODY</span><span class="p">()</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">UCLASS</span><span class="p">()</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSEDITOR_API</span><span class="w"> </span><span class="n">UVWVEdGraphNode</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UEdGraphNode</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">GENERATED_BODY</span><span class="p">()</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="cm">/** Three-dimensional constant/parameter read by the selected graph operation. Its coordinate interpretation follows that operation. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"3D"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::ConstantVector3D"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="n">FVector</span><span class="w"> </span><span class="n">Vector3Value</span><span class="o">=</span><span class="n">FVector</span><span class="o">::</span><span class="n">ZeroVector</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Named context or biome identifier used by the selected graph operation; must match the identity that operation expects. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Region"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::SurfaceBiomeMask || Op == EVWVGraphOp::UndergroundBiomeMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">ContextId</span><span class="o">=</span><span class="n">NAME_None</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Parameters of the bounded procedural cave/ore shape used by this graph operation, with distances in voxels. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Regional Shape"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TunnelNetwork || Op == EVWVGraphOp::LargeChamber || Op == EVWVGraphOp::VerticalShaft || Op == EVWVGraphOp::UndergroundRavine || Op == EVWVGraphOp::NoiseCavities || Op == EVWVGraphOp::OreVein || Op == EVWVGraphOp::OreCluster"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="n">FVWVGraphShapeSettings</span><span class="w"> </span><span class="n">Shape</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Node"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Selects the calculation this node performs and determines its input and output pins."</span><span class="p">))</span><span class="w"> </span><span class="n">EVWVGraphOp</span><span class="w"> </span><span class="n">Op</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EVWVGraphOp</span><span class="o">::</span><span class="n">ConstantFloat</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Biome"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::BiomeReference || Op == EVWVGraphOp::BiomesOutput"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Biome Data Asset for a Biome node; fallback biome for Biomes Output when all branch weights are zero."</span><span class="p">))</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBiomeDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Biome</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Source texture baked into a CPU-sampled mask when this graph is compiled; runtime generation does not read GPU texture pixels. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Texture Mask"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TextureMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UTexture2D</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Texture</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Texture channel converted into scalar mask samples during graph compilation. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Texture Mask"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TextureMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="n">EVWVTextureMaskChannel</span><span class="w"> </span><span class="n">TextureChannel</span><span class="o">=</span><span class="n">EVWVTextureMaskChannel</span><span class="o">::</span><span class="n">Red</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Texture Mask"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TextureMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Voxel XY position of the texture's lower UV corner."</span><span class="p">))</span><span class="w"> </span><span class="n">FVector2D</span><span class="w"> </span><span class="n">TextureOrigin</span><span class="o">=</span><span class="n">FVector2D</span><span class="o">::</span><span class="n">ZeroVector</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Texture Mask"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TextureMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">,</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0.001"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Texture coverage in voxel XY. Source pixels are baked into the graph at compile time."</span><span class="p">))</span><span class="w"> </span><span class="n">FVector2D</span><span class="w"> </span><span class="n">TextureWorldSize</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mf">256.0</span><span class="p">,</span><span class="mf">256.0</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Repeat the mask outside its authored footprint instead of clamping to its edges. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Texture Mask"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::TextureMask"</span><span class="p">,</span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bTextureTile</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Scales world coordinates before noise sampling. Higher frequency creates smaller, more frequent features."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::PerlinNoise || Op == EVWVGraphOp::ValueNoise || Op == EVWVGraphOp::RidgedNoise || Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::CellularNoise || Op == EVWVGraphOp::DomainWarp || Op == EVWVGraphOp::PerlinNoise3D || Op == EVWVGraphOp::ValueNoise3D || Op == EVWVGraphOp::RidgedNoise3D || Op == EVWVGraphOp::FractalNoise3D || Op == EVWVGraphOp::CellularNoise3D || Op == EVWVGraphOp::DomainWarp3D || Op == EVWVGraphOp::NoiseCavities"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01f</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Scales the sampled noise value before it reaches the output."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::PerlinNoise || Op == EVWVGraphOp::ValueNoise || Op == EVWVGraphOp::RidgedNoise || Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::CellularNoise || Op == EVWVGraphOp::DomainWarp || Op == EVWVGraphOp::PerlinNoise3D || Op == EVWVGraphOp::ValueNoise3D || Op == EVWVGraphOp::RidgedNoise3D || Op == EVWVGraphOp::FractalNoise3D || Op == EVWVGraphOp::CellularNoise3D || Op == EVWVGraphOp::DomainWarp3D || Op == EVWVGraphOp::NoiseCavities"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Amplitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">16.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Added to the world seed for this node, allowing its noise pattern to vary independently."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::PerlinNoise || Op == EVWVGraphOp::ValueNoise || Op == EVWVGraphOp::RidgedNoise || Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::CellularNoise || Op == EVWVGraphOp::DomainWarp || Op == EVWVGraphOp::PerlinNoise3D || Op == EVWVGraphOp::ValueNoise3D || Op == EVWVGraphOp::RidgedNoise3D || Op == EVWVGraphOp::FractalNoise3D || Op == EVWVGraphOp::CellularNoise3D || Op == EVWVGraphOp::DomainWarp3D || Op == EVWVGraphOp::NoiseCavities || Op == EVWVGraphOp::TunnelNetwork || Op == EVWVGraphOp::LargeChamber || Op == EVWVGraphOp::VerticalShaft || Op == EVWVGraphOp::UndergroundRavine || Op == EVWVGraphOp::OreVein || Op == EVWVGraphOp::OreCluster"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">SeedOffset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Number of noise layers combined to form the fractal. More layers add detail and cost more to evaluate."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::FractalNoise3D"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">Octaves</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Frequency multiplier applied to each successive fractal layer."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::FractalNoise3D"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Lacunarity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Noise"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Amplitude multiplier applied to each successive fractal layer."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::FractalNoise || Op == EVWVGraphOp::FractalNoise3D"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Persistence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Primary scalar parameter: constant value, lower bound, input minimum, or threshold depending on the operation."</span><span class="p">,</span><span class="w"> </span><span class="n">DisplayName</span><span class="o">=</span><span class="s">"Value / Threshold / Input Minimum"</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::ConstantFloat || Op == EVWVGraphOp::Clamp || Op == EVWVGraphOp::Remap || Op == EVWVGraphOp::SmoothStep || Op == EVWVGraphOp::HeightThreshold || Op == EVWVGraphOp::NoiseThreshold || Op == EVWVGraphOp::SmoothMask || Op == EVWVGraphOp::CurveRemap || Op == EVWVGraphOp::OceanRegionMask || Op == EVWVGraphOp::WaterRegionMask || Op == EVWVGraphOp::LakeRegion || Op == EVWVGraphOp::DepthMask || Op == EVWVGraphOp::SurfaceDistanceMask || Op == EVWVGraphOp::SmoothUnion || Op == EVWVGraphOp::SmoothSubtraction"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">ValueA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Secondary scalar parameter: upper bound, input maximum, smooth-step edge, or mask transition width depending on the operation."</span><span class="p">,</span><span class="w"> </span><span class="n">DisplayName</span><span class="o">=</span><span class="s">"Upper Bound / Transition Width"</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::Clamp || Op == EVWVGraphOp::Remap || Op == EVWVGraphOp::SmoothStep || Op == EVWVGraphOp::SmoothMask || Op == EVWVGraphOp::CurveRemap || Op == EVWVGraphOp::DomainWarp || Op == EVWVGraphOp::OceanRegionMask || Op == EVWVGraphOp::WaterRegionMask || Op == EVWVGraphOp::LakeRegion || Op == EVWVGraphOp::DepthMask || Op == EVWVGraphOp::SurfaceDistanceMask || Op == EVWVGraphOp::SmoothUnion || Op == EVWVGraphOp::SmoothSubtraction"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">ValueB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Additional scalar parameter: output minimum or warp sampling frequency depending on the operation."</span><span class="p">,</span><span class="w"> </span><span class="n">DisplayName</span><span class="o">=</span><span class="s">"Output Minimum / Warp Frequency"</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::Remap || Op == EVWVGraphOp::CurveRemap || Op == EVWVGraphOp::DomainWarp || Op == EVWVGraphOp::DomainWarp3D || Op == EVWVGraphOp::DepthMask || Op == EVWVGraphOp::SurfaceDistanceMask"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">ValueC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Output maximum for Remap and Curve Remap operations."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::Remap || Op == EVWVGraphOp::CurveRemap"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">ValueD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Constant X and Y vector output for a Constant Vector 2D node."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::ConstantVector2D"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">))</span><span class="w"> </span><span class="n">FVector2D</span><span class="w"> </span><span class="n">VectorValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FVector2D</span><span class="o">::</span><span class="n">ZeroVector</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="o">=</span><span class="s">"Parameters"</span><span class="p">,</span><span class="w"> </span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Constant added to the connected input value."</span><span class="p">,</span><span class="w"> </span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"Op == EVWVGraphOp::Add"</span><span class="p">,</span><span class="w"> </span><span class="n">EditConditionHides</span><span class="p">,</span><span class="w"> </span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"-1000000"</span><span class="p">,</span><span class="w"> </span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"1000000"</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">AddValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Create typed operation inputs/outputs without changing serialized operation IDs. */</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">AllocateDefaultPins</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Return an operation title including a referenced biome identity when relevant. */</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">FText</span><span class="w"> </span><span class="nf">GetNodeTitle</span><span class="p">(</span><span class="n">ENodeTitleType</span><span class="o">::</span><span class="n">Type</span><span class="w"> </span><span class="n">TitleType</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Describe actual runtime math, coordinate units, mask/field conventions and fallbacks. */</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">FText</span><span class="w"> </span><span class="nf">GetTooltipText</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Allow authored node deletion; subsequent compilation validates required outputs. */</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">CanUserDeleteNode</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="cm">/** Reconstruct typed pins after operation changes and notify the graph. */</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">PostEditChangeProperty</span><span class="p">(</span><span class="n">FPropertyChangedEvent</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Event</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Return the operation scalar, vector or biome-weight pin type. */</span>
+<span class="w">    </span><span class="n">FEdGraphPinType</span><span class="w"> </span><span class="nf">GetOutputType</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">UCLASS</span><span class="p">()</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSEDITOR_API</span><span class="w"> </span><span class="n">UVWVEdGraphSchema</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UEdGraphSchema</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">GENERATED_BODY</span><span class="p">()</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="cm">/** Populate the shared graph editor menu with surface/underground operations. */</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">GetGraphContextActions</span><span class="p">(</span><span class="n">FGraphContextMenuBuilder</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ContextMenuBuilder</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Validate direction/types, single-input links and acyclic dependencies. */</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">FPinConnectionResponse</span><span class="w"> </span><span class="nf">CanCreateConnection</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">UEdGraphPin</span><span class="o">*</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">UEdGraphPin</span><span class="o">*</span><span class="w"> </span><span class="n">B</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Choose the editor scalar/vector/biome pin color. */</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">FLinearColor</span><span class="w"> </span><span class="nf">GetPinTypeColor</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FEdGraphPinType</span><span class="o">&amp;</span><span class="w"> </span><span class="n">PinType</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 ParallelBeamStudio. All Rights Reserved.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.indexes","search.suggest","search.highlight","content.code.copy"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>

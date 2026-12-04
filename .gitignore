@@ -1,0 +1,7 @@
+.cache/
+.venv/
+__pycache__/
+qa/
+*.log
+check-report.json
+generation-report.json

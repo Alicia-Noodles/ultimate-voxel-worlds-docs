@@ -1,0 +1,5042 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guides, procedural examples and Blueprint&#x2f;C++ API reference for Ultimate Voxel Worlds">
+      
+      
+        <meta name="author" content="ParallelBeamStudio">
+      
+      
+        <link rel="canonical" href="https://alicia-noodles.github.io/ultimate-voxel-worlds-docs/reference/runtime/vwvundergroundgeneration/">
+      
+      
+      
+      
+        <link rel="prev" href="../vwvundergroundfieldcache/">
+      
+      
+        <link rel="next" href="../vwvundergroundwater/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>VWVUndergroundGeneration - Ultimate Voxel Worlds</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Ultimate Voxel Worlds" class="md-header__button md-logo" aria-label="Ultimate Voxel Worlds" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Ultimate Voxel Worlds
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              VWVUndergroundGeneration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="cyan"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guides/getting-started/" class="md-tabs__link">
+          
+  
+  Start here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guides/biome-graph/" class="md-tabs__link">
+          
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../examples/" class="md-tabs__link">
+          
+  
+  Examples
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Ultimate Voxel Worlds" class="md-nav__button md-logo" aria-label="Ultimate Voxel Worlds" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Ultimate Voxel Worlds
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Start here
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Start here
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/integration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Integration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../integration/cpp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  C++ setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../integration/status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Version and validation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/limitations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Limitations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/biome-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Biome Graph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/shorelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shorelines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/feature-designer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature Designer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/feature-actors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature Actors
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/trees-and-villages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trees And Villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/mesh-decorations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mesh Decorations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/placement-occupancy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Placement Occupancy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Flow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-reactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Reactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-interaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Interaction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/fluid-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fluid Networking
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multiplayer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/network-relevancy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Network Relevancy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/world-saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World Saving
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/startup-preload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Startup Preload
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/minimap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minimap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/world-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World Data
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/chunk-streaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Chunk Streaming
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/streaming-budgets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Streaming Budgets
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Performance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/water-material/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Water Material
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/sky/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sky
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/clouds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Clouds
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/ray-tracing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ray Tracing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guides/underground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Underground
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Examples
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Examples
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/settlements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trees and villages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/underground/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Caves and ores
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/fluids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Water and lava
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Multiplayer edits
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/saving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Saving changes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../graph-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Graph operations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runtime
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Runtime
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ultimatevoxelworldsruntime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UltimateVoxelWorldsRuntime
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvbiomedefinition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBiomeDefinition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvbiometerrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBiomeTerrain
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvblockdefinition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockDefinition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvblockdistributiongraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockDistributionGraph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvblockeditcomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockEditComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvbuoyancycomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBuoyancyComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvcavegeneration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVCaveGeneration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvchunkcoordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkCoordinates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvchunkmesher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkMesher
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvchunkpriority/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkPriority
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvchunkworkscheduler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVChunkWorkScheduler
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvconnectedwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVConnectedWater
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfeatureactorcomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureActorComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfeatureactorpersistence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureActorPersistence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfeaturecandidatecache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureCandidateCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfeatureshapeasset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFeatureShapeAsset
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfluiddefinition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidDefinition
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfluideditmeshcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidEditMeshCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfluidinteractioncomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidInteractionComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfluidinteractiontypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidInteractionTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvfluidreactionrule/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVFluidReactionRule
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvmeshcommitbatch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMeshCommitBatch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvmeshdecoration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMeshDecoration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvmeshupdatesafety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMeshUpdateSafety
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvminimapcomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMinimapComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvminimapdata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMinimapData
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvnetworktypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVNetworkTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvoceancaveconnectivity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVOceanCaveConnectivity
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvoceanopeningcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVOceanOpeningCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvoceanrefreshpolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVOceanRefreshPolicy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvplayereditpolicy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVPlayerEditPolicy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvretainedterraincomponent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVRetainedTerrainComponent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvsurfacespawnsearch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVSurfaceSpawnSearch
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvterraineditmeshcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVTerrainEditMeshCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvundergroundfieldcache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVUndergroundFieldCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVUndergroundGeneration
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVUndergroundGeneration
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-elevationrange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::ElevationRange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-depthrange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::DepthRange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-surfaceelevationrange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::SurfaceElevationRange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-rarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::Rarity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-minimumregionscale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::MinimumRegionScale
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-allowedsurfacebiomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::AllowedSurfaceBiomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-disallowedsurfacebiomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::DisallowedSurfaceBiomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-allowedneighborbiomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::AllowedNeighborBiomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-disallowedneighborbiomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::DisallowedNeighborBiomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-neighborprobedistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::NeighborProbeDistance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-buseclimaterestrictions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::bUseClimateRestrictions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-temperaturerange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::TemperatureRange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-moisturerange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::MoistureRange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-regionmask" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::RegionMask
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-caveshapegraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::CaveShapeGraph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-binheritglobalcavelayers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::bInheritGlobalCaveLayers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-floorblock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::FloorBlock
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-wallblock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WallBlock
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-ceilingblock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::CeilingBlock
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-stoneblock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::StoneBlock
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-floordistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::FloorDistribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-walldistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WallDistribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-ceilingdistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::CeilingDistribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-stonedistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::StoneDistribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-oredistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::OreDistribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-benablestaticwater" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::bEnableStaticWater
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-staticfluid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::StaticFluid
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-staticwaterlevel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::StaticWaterLevel
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-waterregionsize" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WaterRegionSize
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-maximumwaterdepth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::MaximumWaterDepth
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-waterfrequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WaterFrequency
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-waterseedoffset" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WaterSeedOffset
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-waterregiongraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WaterRegionGraph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-waterlevelgraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WaterLevelGraph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-spawntags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::SpawnTags
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-structureeligibilitytags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::StructureEligibilityTags
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#header-declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Header declarations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvundergroundwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVUndergroundWater
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvwatergeneration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWaterGeneration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldactor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldActor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldchangessavegame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldChangesSaveGame
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworlddatacache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldDataCache
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldgraph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGraph
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vwvworldsavetypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldSaveTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Editor
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Editor
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/ultimatevoxelworldseditor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UltimateVoxelWorldsEditor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvblockdistributiongraphassettypeactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVBlockDistributionGraphAssetTypeActions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvgrapheditortypes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVGraphEditorTypes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvminimapexamplebuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVMinimapExampleBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvsharedemobuilder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVShareDemoBuilder
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvworldgenerationprofileassettypeactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGenerationProfileAssetTypeActions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvworldgraphassettypeactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGraphAssetTypeActions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/vwvworldgraphfactory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VWVWorldGraphFactory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-elevationrange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::ElevationRange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-depthrange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::DepthRange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-surfaceelevationrange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::SurfaceElevationRange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-rarity" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::Rarity
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-minimumregionscale" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::MinimumRegionScale
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-allowedsurfacebiomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::AllowedSurfaceBiomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-disallowedsurfacebiomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::DisallowedSurfaceBiomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-allowedneighborbiomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::AllowedNeighborBiomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-disallowedneighborbiomes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::DisallowedNeighborBiomes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-neighborprobedistance" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::NeighborProbeDistance
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-buseclimaterestrictions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::bUseClimateRestrictions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-temperaturerange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::TemperatureRange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-moisturerange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::MoistureRange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-regionmask" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::RegionMask
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-caveshapegraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::CaveShapeGraph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-binheritglobalcavelayers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::bInheritGlobalCaveLayers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-floorblock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::FloorBlock
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-wallblock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WallBlock
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-ceilingblock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::CeilingBlock
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-stoneblock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::StoneBlock
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-floordistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::FloorDistribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-walldistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WallDistribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-ceilingdistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::CeilingDistribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-stonedistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::StoneDistribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-oredistribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::OreDistribution
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-benablestaticwater" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::bEnableStaticWater
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-staticfluid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::StaticFluid
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-staticwaterlevel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::StaticWaterLevel
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-waterregionsize" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WaterRegionSize
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-maximumwaterdepth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::MaximumWaterDepth
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-waterfrequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WaterFrequency
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-waterseedoffset" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WaterSeedOffset
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-waterregiongraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WaterRegionGraph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-waterlevelgraph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::WaterLevelGraph
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-spawntags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::SpawnTags
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uvwvundergroundbiomedefinition-structureeligibilitytags" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        UVWVUndergroundBiomeDefinition::StructureEligibilityTags
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#header-declarations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Header declarations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="vwvundergroundgeneration">VWVUndergroundGeneration</h1>
+<p><strong>Module:</strong> <code>UltimateVoxelWorldsRuntime</code> · <strong>Header:</strong> <code>VWVUndergroundGeneration.h</code></p>
+<p><a href="../../headers/runtime/VWVUndergroundGeneration.h">Download exact header</a></p>
+<p>Reflected entries below are public declarations. Editor APIs require an editor module; do not include them in packaged runtime code.</p>
+<h2 id="uvwvundergroundbiomedefinition">UVWVUndergroundBiomeDefinition</h2>
+<p><code>CLASS</code> · source line 11</p>
+<p>Uses the existing biome references, block distributions and voxel feature shapes.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSRUNTIME_API</span><span class="w"> </span><span class="n">UVWVUndergroundBiomeDefinition</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UVWVBiomeDefinition</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UCLASS</span><span class="p">(</span><span class="n">BlueprintType</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-elevationrange">UVWVUndergroundBiomeDefinition::ElevationRange</h2>
+<p><code>PROPERTY</code> · source line 18</p>
+<p>Inclusive eligible world voxel-Z interval, relative to the voxel world's coordinate system.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVector2D</span><span class="w"> </span><span class="n">ElevationRange</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mi">-512</span><span class="p">,</span><span class="mi">-8</span><span class="p">);</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-depthrange">UVWVUndergroundBiomeDefinition::DepthRange</h2>
+<p><code>PROPERTY</code> · source line 20</p>
+<p>Inclusive eligible depth interval measured in voxels below the local terrain surface.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVector2D</span><span class="w"> </span><span class="n">DepthRange</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">1024</span><span class="p">);</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-surfaceelevationrange">UVWVUndergroundBiomeDefinition::SurfaceElevationRange</h2>
+<p><code>PROPERTY</code> · source line 22</p>
+<p>Eligible surface terrain-height interval in voxel Z above an underground candidate.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVector2D</span><span class="w"> </span><span class="n">SurfaceElevationRange</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mi">-1000000</span><span class="p">,</span><span class="mi">1000000</span><span class="p">);</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-rarity">UVWVUndergroundBiomeDefinition::Rarity</h2>
+<p><code>PROPERTY</code> · source line 24</p>
+<p>Selection contribution of this underground biome after eligibility filters; controls its relative occurrence.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">Rarity</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"1"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-minimumregionscale">UVWVUndergroundBiomeDefinition::MinimumRegionScale</h2>
+<p><code>PROPERTY</code> · source line 25</p>
+<p>Optional stable region-cell size for selection masks. Zero samples the graph continuously.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">MinimumRegionScale</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Optional stable region-cell size for selection masks. Zero samples the graph continuously."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-allowedsurfacebiomes">UVWVUndergroundBiomeDefinition::AllowedSurfaceBiomes</h2>
+<p><code>PROPERTY</code> · source line 27</p>
+<p>Surface biome IDs in which this rule is allowed. Empty does not impose a surface-biome whitelist.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AllowedSurfaceBiomes</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-disallowedsurfacebiomes">UVWVUndergroundBiomeDefinition::DisallowedSurfaceBiomes</h2>
+<p><code>PROPERTY</code> · source line 29</p>
+<p>Surface biome IDs that exclude this underground biome even if other requirements match.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DisallowedSurfaceBiomes</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-allowedneighborbiomes">UVWVUndergroundBiomeDefinition::AllowedNeighborBiomes</h2>
+<p><code>PROPERTY</code> · source line 30</p>
+<p>Require at least one adjacent independent graph-region winner from this list. Probes use raw graph weights before placement filters, avoiding circular neighbor selection.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AllowedNeighborBiomes</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Neighbors"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Require at least one adjacent independent graph-region winner from this list. Probes use raw graph weights before placement filters, avoiding circular neighbor selection."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-disallowedneighborbiomes">UVWVUndergroundBiomeDefinition::DisallowedNeighborBiomes</h2>
+<p><code>PROPERTY</code> · source line 32</p>
+<p>Independent neighboring region-winner biome IDs that exclude this underground biome.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DisallowedNeighborBiomes</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Neighbors"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-neighborprobedistance">UVWVUndergroundBiomeDefinition::NeighborProbeDistance</h2>
+<p><code>PROPERTY</code> · source line 33</p>
+<p>Horizontal distance between independent region probes, in voxels.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">NeighborProbeDistance</span><span class="o">=</span><span class="mi">64</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Neighbors"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Horizontal distance between independent region probes, in voxels."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-buseclimaterestrictions">UVWVUndergroundBiomeDefinition::bUseClimateRestrictions</h2>
+<p><code>PROPERTY</code> · source line 35</p>
+<p>Apply the authored temperature/moisture intervals in addition to underground placement rules.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bUseClimateRestrictions</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-temperaturerange">UVWVUndergroundBiomeDefinition::TemperatureRange</h2>
+<p><code>PROPERTY</code> · source line 37</p>
+<p>Eligible normalized climate-temperature interval for this generation rule, not degrees Celsius.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVector2D</span><span class="w"> </span><span class="n">TemperatureRange</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mi">-1</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bUseClimateRestrictions"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-moisturerange">UVWVUndergroundBiomeDefinition::MoistureRange</h2>
+<p><code>PROPERTY</code> · source line 39</p>
+<p>Eligible normalized climate-moisture interval for this generation rule.</p>
+<div class="highlight"><pre><span></span><code><span class="n">FVector2D</span><span class="w"> </span><span class="n">MoistureRange</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mi">-1</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bUseClimateRestrictions"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-regionmask">UVWVUndergroundBiomeDefinition::RegionMask</h2>
+<p><code>PROPERTY</code> · source line 40</p>
+<p>Independent seeded region mask; also usable by surface indicator rules. Must not read resolved caves/water.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVWorldGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">RegionMask</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Independent seeded region mask; also usable by surface indicator rules. Must not read resolved caves/water."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-caveshapegraph">UVWVUndergroundBiomeDefinition::CaveShapeGraph</h2>
+<p><code>PROPERTY</code> · source line 42</p>
+<p>Compiled cave-domain graph that supplies this underground biome's local cave shape.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVWorldGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CaveShapeGraph</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Caves"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-binheritglobalcavelayers">UVWVUndergroundBiomeDefinition::bInheritGlobalCaveLayers</h2>
+<p><code>PROPERTY</code> · source line 43</p>
+<p>Include profile cave layers in this region. Disable for intentionally isolated chambers/pools, whose local Cave Shape Graph supplies their geometry.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bInheritGlobalCaveLayers</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Caves"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Include profile cave layers in this region. Disable for intentionally isolated chambers/pools, whose local Cave Shape Graph supplies their geometry."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-floorblock">UVWVUndergroundBiomeDefinition::FloorBlock</h2>
+<p><code>PROPERTY</code> · source line 45</p>
+<p>Fallback block definition for upward-facing cave floor surfaces in this underground biome.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FloorBlock</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-wallblock">UVWVUndergroundBiomeDefinition::WallBlock</h2>
+<p><code>PROPERTY</code> · source line 47</p>
+<p>Fallback block definition for cave wall surfaces in this underground biome.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">WallBlock</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-ceilingblock">UVWVUndergroundBiomeDefinition::CeilingBlock</h2>
+<p><code>PROPERTY</code> · source line 49</p>
+<p>Fallback block definition for downward-facing cave ceiling surfaces in this underground biome.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CeilingBlock</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-stoneblock">UVWVUndergroundBiomeDefinition::StoneBlock</h2>
+<p><code>PROPERTY</code> · source line 51</p>
+<p>Fallback solid interior block definition for this underground biome.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">StoneBlock</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-floordistribution">UVWVUndergroundBiomeDefinition::FloorDistribution</h2>
+<p><code>PROPERTY</code> · source line 53</p>
+<p>Optional weighted block-distribution asset overriding the default cave floor block.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDistributionGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FloorDistribution</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-walldistribution">UVWVUndergroundBiomeDefinition::WallDistribution</h2>
+<p><code>PROPERTY</code> · source line 55</p>
+<p>Optional weighted block-distribution asset overriding the default cave wall block.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDistributionGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">WallDistribution</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-ceilingdistribution">UVWVUndergroundBiomeDefinition::CeilingDistribution</h2>
+<p><code>PROPERTY</code> · source line 57</p>
+<p>Optional weighted block-distribution asset overriding the default cave ceiling block.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDistributionGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CeilingDistribution</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-stonedistribution">UVWVUndergroundBiomeDefinition::StoneDistribution</h2>
+<p><code>PROPERTY</code> · source line 59</p>
+<p>Optional weighted block-distribution asset overriding the default solid interior block.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDistributionGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">StoneDistribution</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-oredistribution">UVWVUndergroundBiomeDefinition::OreDistribution</h2>
+<p><code>PROPERTY</code> · source line 60</p>
+<p>Uses Ore Replacement rules from the existing Block Distribution asset. Replaces resolved cave palettes before features and player edits.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDistributionGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">OreDistribution</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Ore"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Uses Ore Replacement rules from the existing Block Distribution asset. Replaces resolved cave palettes before features and player edits."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-benablestaticwater">UVWVUndergroundBiomeDefinition::bEnableStaticWater</h2>
+<p><code>PROPERTY</code> · source line 62</p>
+<p>Generate bounded static water for this underground biome. This is not an unrestricted flow solver.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">bEnableStaticWater</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-staticfluid">UVWVUndergroundBiomeDefinition::StaticFluid</h2>
+<p><code>PROPERTY</code> · source line 64</p>
+<p>Fluid definition used for this underground biome's bounded static water.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVFluidDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">StaticFluid</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-staticwaterlevel">UVWVUndergroundBiomeDefinition::StaticWaterLevel</h2>
+<p><code>PROPERTY</code> · source line 65</p>
+<p>Absolute default surface level, in voxel coordinates.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">StaticWaterLevel</span><span class="o">=</span><span class="mi">-48</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Absolute default surface level, in voxel coordinates."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-waterregionsize">UVWVUndergroundBiomeDefinition::WaterRegionSize</h2>
+<p><code>PROPERTY</code> · source line 66</p>
+<p>Finite XY basin search size. Components open at this region's sides or bottom are rejected.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">WaterRegionSize</span><span class="o">=</span><span class="mi">32</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"8"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"64"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Finite XY basin search size. Components open at this region's sides or bottom are rejected."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-maximumwaterdepth">UVWVUndergroundBiomeDefinition::MaximumWaterDepth</h2>
+<p><code>PROPERTY</code> · source line 68</p>
+<p>Maximum depth in voxels of the underground static-water region.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">MaximumWaterDepth</span><span class="o">=</span><span class="mi">16</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"64"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-waterfrequency">UVWVUndergroundBiomeDefinition::WaterFrequency</h2>
+<p><code>PROPERTY</code> · source line 70</p>
+<p>Spatial sampling frequency for this underground biome's static-water distribution.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">float</span><span class="w"> </span><span class="n">WaterFrequency</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"1"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-waterseedoffset">UVWVUndergroundBiomeDefinition::WaterSeedOffset</h2>
+<p><code>PROPERTY</code> · source line 72</p>
+<p>Seed salt varying this underground biome's water pattern independently of its base cave pattern.</p>
+<div class="highlight"><pre><span></span><code><span class="n">int32</span><span class="w"> </span><span class="n">WaterSeedOffset</span><span class="o">=</span><span class="mi">307</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-waterregiongraph">UVWVUndergroundBiomeDefinition::WaterRegionGraph</h2>
+<p><code>PROPERTY</code> · source line 73</p>
+<p>Existing scalar graph, sampled at actual XYZ. Positive masks permit pools; a mask cutting an open basin rejects the entire connected component.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVWorldGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">WaterRegionGraph</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Existing scalar graph, sampled at actual XYZ. Positive masks permit pools; a mask cutting an open basin rejects the entire connected component."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-waterlevelgraph">UVWVUndergroundBiomeDefinition::WaterLevelGraph</h2>
+<p><code>PROPERTY</code> · source line 74</p>
+<p>Existing scalar graph for a local level at each deterministic region center. Must not depend on resolved water.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVWorldGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">WaterLevelGraph</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Existing scalar graph for a local level at each deterministic region center. Must not depend on resolved water."</span><span class="p">))</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-spawntags">UVWVUndergroundBiomeDefinition::SpawnTags</h2>
+<p><code>PROPERTY</code> · source line 76</p>
+<p>Free-form spawn metadata labels for host-game adapters; these are names, not registered GameplayTags or a built-in mob spawning implementation.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">SpawnTags</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Metadata"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="uvwvundergroundbiomedefinition-structureeligibilitytags">UVWVUndergroundBiomeDefinition::StructureEligibilityTags</h2>
+<p><code>PROPERTY</code> · source line 78</p>
+<p>Free-form structure eligibility metadata for host-game adapters; does not guarantee a unique structure or global POI placement.</p>
+<div class="highlight"><pre><span></span><code><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">StructureEligibilityTags</span><span class="p">;</span>
+</code></pre></div>
+<details class="info">
+<summary>Unreal metadata</summary>
+<div class="highlight"><pre><span></span><code><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Metadata"</span><span class="p">)</span>
+</code></pre></div>
+</details>
+<h2 id="header-declarations">Header declarations</h2>
+<p>The complete source includes native helpers and implementation details. Private declarations are not supported public API.</p>
+<details class="info">
+<summary>Expand source header</summary>
+<div class="highlight"><pre><span></span><code><span class="c1">// Copyright 2026 ParallelBeamStudio. All Rights Reserved.</span>
+<span class="cp">#pragma once</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"VWVBiomeDefinition.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"VWVUndergroundWater.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"VWVFeatureCandidateCache.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"VWVUndergroundFieldCache.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"VWVUndergroundGeneration.generated.h"</span>
+
+
+<span class="cm">/** Uses the existing biome references, block distributions and voxel feature shapes. */</span>
+<span class="n">UCLASS</span><span class="p">(</span><span class="n">BlueprintType</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSRUNTIME_API</span><span class="w"> </span><span class="n">UVWVUndergroundBiomeDefinition</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UVWVBiomeDefinition</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">GENERATED_BODY</span><span class="p">()</span>
+<span class="cm">/** Bind job-local sampling to an immutable snapshot and native surface-column provider. */</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="cm">/** Inclusive eligible world voxel-Z interval, relative to the voxel world's coordinate system. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span><span class="w"> </span><span class="n">FVector2D</span><span class="w"> </span><span class="n">ElevationRange</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mi">-512</span><span class="p">,</span><span class="mi">-8</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Inclusive eligible depth interval measured in voxels below the local terrain surface. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span><span class="w"> </span><span class="n">FVector2D</span><span class="w"> </span><span class="n">DepthRange</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">1024</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Eligible surface terrain-height interval in voxel Z above an underground candidate. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span><span class="w"> </span><span class="n">FVector2D</span><span class="w"> </span><span class="n">SurfaceElevationRange</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mi">-1000000</span><span class="p">,</span><span class="mi">1000000</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Selection contribution of this underground biome after eligibility filters; controls its relative occurrence. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"1"</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Rarity</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Optional stable region-cell size for selection masks. Zero samples the graph continuously."</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">MinimumRegionScale</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Surface biome IDs in which this rule is allowed. Empty does not impose a surface-biome whitelist. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span><span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AllowedSurfaceBiomes</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Surface biome IDs that exclude this underground biome even if other requirements match. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span><span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DisallowedSurfaceBiomes</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Neighbors"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Require at least one adjacent independent graph-region winner from this list. Probes use raw graph weights before placement filters, avoiding circular neighbor selection."</span><span class="p">))</span><span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AllowedNeighborBiomes</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Independent neighboring region-winner biome IDs that exclude this underground biome. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Neighbors"</span><span class="p">)</span><span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DisallowedNeighborBiomes</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Neighbors"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Horizontal distance between independent region probes, in voxels."</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">NeighborProbeDistance</span><span class="o">=</span><span class="mi">64</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Apply the authored temperature/moisture intervals in addition to underground placement rules. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bUseClimateRestrictions</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Eligible normalized climate-temperature interval for this generation rule, not degrees Celsius. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bUseClimateRestrictions"</span><span class="p">))</span><span class="w"> </span><span class="n">FVector2D</span><span class="w"> </span><span class="n">TemperatureRange</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mi">-1</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Eligible normalized climate-moisture interval for this generation rule. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bUseClimateRestrictions"</span><span class="p">))</span><span class="w"> </span><span class="n">FVector2D</span><span class="w"> </span><span class="n">MoistureRange</span><span class="o">=</span><span class="n">FVector2D</span><span class="p">(</span><span class="mi">-1</span><span class="p">,</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Placement"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Independent seeded region mask; also usable by surface indicator rules. Must not read resolved caves/water."</span><span class="p">))</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVWorldGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">RegionMask</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Compiled cave-domain graph that supplies this underground biome's local cave shape. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Caves"</span><span class="p">)</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVWorldGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CaveShapeGraph</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Caves"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Include profile cave layers in this region. Disable for intentionally isolated chambers/pools, whose local Cave Shape Graph supplies their geometry."</span><span class="p">))</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bInheritGlobalCaveLayers</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Fallback block definition for upward-facing cave floor surfaces in this underground biome. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FloorBlock</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Fallback block definition for cave wall surfaces in this underground biome. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">WallBlock</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Fallback block definition for downward-facing cave ceiling surfaces in this underground biome. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CeilingBlock</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Fallback solid interior block definition for this underground biome. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">StoneBlock</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Optional weighted block-distribution asset overriding the default cave floor block. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDistributionGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FloorDistribution</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Optional weighted block-distribution asset overriding the default cave wall block. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDistributionGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">WallDistribution</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Optional weighted block-distribution asset overriding the default cave ceiling block. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDistributionGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CeilingDistribution</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Optional weighted block-distribution asset overriding the default solid interior block. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Palette"</span><span class="p">)</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDistributionGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">StoneDistribution</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Ore"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Uses Ore Replacement rules from the existing Block Distribution asset. Replaces resolved cave palettes before features and player edits."</span><span class="p">))</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVBlockDistributionGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">OreDistribution</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Generate bounded static water for this underground biome. This is not an unrestricted flow solver. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">)</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bEnableStaticWater</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Fluid definition used for this underground biome's bounded static water. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">))</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVFluidDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">StaticFluid</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Absolute default surface level, in voxel coordinates."</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">StaticWaterLevel</span><span class="o">=</span><span class="mi">-48</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"8"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"64"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Finite XY basin search size. Components open at this region's sides or bottom are rejected."</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">WaterRegionSize</span><span class="o">=</span><span class="mi">32</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Maximum depth in voxels of the underground static-water region. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"1"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"64"</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">MaximumWaterDepth</span><span class="o">=</span><span class="mi">16</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Spatial sampling frequency for this underground biome's static-water distribution. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ClampMin</span><span class="o">=</span><span class="s">"0"</span><span class="p">,</span><span class="n">ClampMax</span><span class="o">=</span><span class="s">"1"</span><span class="p">))</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">WaterFrequency</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Seed salt varying this underground biome's water pattern independently of its base cave pattern. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">))</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">WaterSeedOffset</span><span class="o">=</span><span class="mi">307</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Existing scalar graph, sampled at actual XYZ. Positive masks permit pools; a mask cutting an open basin rejects the entire connected component."</span><span class="p">))</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVWorldGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">WaterRegionGraph</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Water"</span><span class="p">,</span><span class="n">meta</span><span class="o">=</span><span class="p">(</span><span class="n">EditCondition</span><span class="o">=</span><span class="s">"bEnableStaticWater"</span><span class="p">,</span><span class="n">ToolTip</span><span class="o">=</span><span class="s">"Existing scalar graph for a local level at each deterministic region center. Must not depend on resolved water."</span><span class="p">))</span><span class="w"> </span><span class="n">TObjectPtr</span><span class="o">&lt;</span><span class="n">UVWVWorldGraph</span><span class="o">&gt;</span><span class="w"> </span><span class="n">WaterLevelGraph</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Free-form spawn metadata labels for host-game adapters; these are names, not registered GameplayTags or a built-in mob spawning implementation. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Metadata"</span><span class="p">)</span><span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">SpawnTags</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Free-form structure eligibility metadata for host-game adapters; does not guarantee a unique structure or global POI placement. */</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="n">BlueprintReadOnly</span><span class="p">,</span><span class="n">Category</span><span class="o">=</span><span class="s">"Underground|Metadata"</span><span class="p">)</span><span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">StructureEligibilityTags</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">VWVUndergroundContext</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="cm">/** Context requirement bits for biome/field classification, surface flags, normal, water and region sampling; All combines every bit. */</span>
+<span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">Classification</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">Flags</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">Normal</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span><span class="n">Water</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span><span class="n">Region</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span><span class="n">All</span><span class="o">=</span><span class="mi">31</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">FVWVUndergroundBiomeRuntime</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/** Stable underground biome identity and authored preview color. */</span>
+<span class="w">    </span><span class="n">FName</span><span class="w"> </span><span class="n">Id</span><span class="p">;</span><span class="n">FLinearColor</span><span class="w"> </span><span class="n">Color</span><span class="o">=</span><span class="n">FLinearColor</span><span class="o">::</span><span class="n">White</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Eligible voxel elevation, below-surface depth, overlying surface height and normalized climate intervals. */</span>
+<span class="w">    </span><span class="n">FVector2D</span><span class="w"> </span><span class="n">ElevationRange</span><span class="p">,</span><span class="n">DepthRange</span><span class="p">,</span><span class="n">SurfaceRange</span><span class="p">,</span><span class="n">TemperatureRange</span><span class="p">,</span><span class="n">MoistureRange</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Relative biome eligibility, minimum region sampling scale and optional climate-filter enablement. */</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">Rarity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">RegionScale</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="kt">bool</span><span class="w"> </span><span class="n">bClimate</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Allow profile cave layers in this underground region in addition to its local shape graph. */</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">bInheritGlobalCaves</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Stable surface biome whitelist/blacklist applied before underground selection. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AllowedSurface</span><span class="p">,</span><span class="n">DisallowedSurface</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Allowed/avoided independent region winners and their voxel probe distance. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AllowedNeighbors</span><span class="p">,</span><span class="n">DisallowedNeighbors</span><span class="p">;</span><span class="kt">float</span><span class="w"> </span><span class="n">NeighborDistance</span><span class="o">=</span><span class="mi">64</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Compiled independent eligibility and cave-shape programs with their output indices. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVGraphInstruction</span><span class="o">&gt;</span><span class="w"> </span><span class="n">MaskProgram</span><span class="p">,</span><span class="n">CaveProgram</span><span class="p">;</span><span class="n">int32</span><span class="w"> </span><span class="n">MaskOutput</span><span class="o">=</span><span class="n">INDEX_NONE</span><span class="p">,</span><span class="n">CaveOutput</span><span class="o">=</span><span class="n">INDEX_NONE</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Fallback cave floor/wall/ceiling/interior block palette IDs. */</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w"> </span><span class="n">Floor</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">Wall</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">Ceiling</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">Stone</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Only evaluate expensive cave context fields actually read by this biome palettes/ores. */</span>
+<span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">PaletteContextMask</span><span class="o">=</span><span class="n">VWVUndergroundContext</span><span class="o">::</span><span class="n">All</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Weighted native floor/wall/ceiling/stone block distributions. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVBlockDistributionRuntimeEntry</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Floors</span><span class="p">,</span><span class="n">Walls</span><span class="p">,</span><span class="n">Ceilings</span><span class="p">,</span><span class="n">Stones</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Ordered eligible solid-host replacement rules for this underground biome. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVOreRuntimeRule</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Ores</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Existing generic voxel structure feature rules reused underground. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVFeatureRuntimeData</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Features</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Static pool fluid ID, local level, region/depth/seed controls and candidate frequency. */</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w"> </span><span class="n">Fluid</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">int32</span><span class="w"> </span><span class="n">WaterLevel</span><span class="o">=</span><span class="mi">-48</span><span class="p">,</span><span class="n">WaterRegionSize</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span><span class="n">WaterDepth</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span><span class="n">WaterSeedOffset</span><span class="o">=</span><span class="mi">307</span><span class="p">;</span><span class="kt">float</span><span class="w"> </span><span class="n">WaterFrequency</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Compiled scalar pool eligibility/level fields and their output indices. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVGraphInstruction</span><span class="o">&gt;</span><span class="w"> </span><span class="n">WaterMask</span><span class="p">,</span><span class="n">WaterLevels</span><span class="p">;</span><span class="n">int32</span><span class="w"> </span><span class="n">WaterMaskOutput</span><span class="o">=</span><span class="n">INDEX_NONE</span><span class="p">,</span><span class="n">WaterLevelOutput</span><span class="o">=</span><span class="n">INDEX_NONE</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">FVWVUndergroundColumn</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/** Terrain elevation, known static-water elevation, surface biome name and base solid palette ID for one XY column. */</span>
+<span class="w">    </span><span class="n">int32</span><span class="w"> </span><span class="n">Surface</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">WaterSurface</span><span class="o">=</span><span class="n">INDEX_NONE</span><span class="p">;</span><span class="n">FName</span><span class="w"> </span><span class="n">SurfaceBiome</span><span class="p">;</span><span class="n">uint8</span><span class="w"> </span><span class="n">BaseBlock</span><span class="o">=</span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** False when water-region topology is pending; unknown is distinct from dry for cave pool decisions. */</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">bWaterRegionKnown</span><span class="o">=</span><span class="nb">true</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="cm">/** Per-job exact memoization of quantized graph inputs, not quantized biome</span>
+<span class="cm"> * winners. Eligibility, continuous weights and cave fields still run per voxel. */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">FVWVUndergroundSelectionCache</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">FKey</span>
+<span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="cm">/** Terrain elevation, known static-water elevation, surface biome name and base solid palette ID for one XY column. */</span>
+<span class="w">  </span><span class="n">FVector</span><span class="w"> </span><span class="n">Position</span><span class="p">;</span><span class="kt">float</span><span class="w"> </span><span class="n">Surface</span><span class="p">;</span><span class="n">FName</span><span class="w"> </span><span class="n">SurfaceBiome</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="k">operator</span><span class="o">==</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FKey</span><span class="o">&amp;</span><span class="w"> </span><span class="n">B</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">{</span><span class="k">return</span><span class="w"> </span><span class="n">Position</span><span class="o">==</span><span class="n">B</span><span class="p">.</span><span class="n">Position</span><span class="o">&amp;&amp;</span><span class="n">Surface</span><span class="o">==</span><span class="n">B</span><span class="p">.</span><span class="n">Surface</span><span class="o">&amp;&amp;</span><span class="n">SurfaceBiome</span><span class="o">==</span><span class="n">B</span><span class="p">.</span><span class="n">SurfaceBiome</span><span class="p">;}</span>
+<span class="w">  </span><span class="cm">/** Hash the complete native identity/cache key consistently with its equality operator. */</span>
+<span class="w">  </span><span class="k">friend</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">GetTypeHash</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FKey</span><span class="o">&amp;</span><span class="w"> </span><span class="n">K</span><span class="p">){</span><span class="k">return</span><span class="w"> </span><span class="n">HashCombineFast</span><span class="p">(</span><span class="n">GetTypeHash</span><span class="p">(</span><span class="n">K</span><span class="p">.</span><span class="n">Position</span><span class="p">),</span><span class="n">HashCombineFast</span><span class="p">(</span><span class="n">GetTypeHash</span><span class="p">(</span><span class="n">K</span><span class="p">.</span><span class="n">Surface</span><span class="p">),</span><span class="n">GetTypeHash</span><span class="p">(</span><span class="n">K</span><span class="p">.</span><span class="n">SurfaceBiome</span><span class="p">)));}</span>
+<span class="w"> </span><span class="p">};</span>
+<span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">FEntry</span><span class="w"> </span><span class="p">{</span><span class="n">TArray</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Weights</span><span class="p">;</span><span class="kt">bool</span><span class="w"> </span><span class="n">bValid</span><span class="o">=</span><span class="nb">false</span><span class="p">;};</span>
+<span class="w"> </span><span class="cm">/** Selection-cache snapshot identity and world seed; changes clear exact memoization. */</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">Owner</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">;</span><span class="n">int32</span><span class="w"> </span><span class="n">Seed</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Job-local graph scratch weights, memoized exact region inputs and hit/miss diagnostics. */</span>
+<span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ScratchWeights</span><span class="p">;</span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FKey</span><span class="p">,</span><span class="n">FEntry</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Regions</span><span class="p">;</span><span class="n">uint64</span><span class="w"> </span><span class="n">Hits</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">Misses</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Reset exact job-local selection memoization when snapshot owner or seed changes. */</span>
+<span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Bind</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">InOwner</span><span class="p">,</span><span class="n">int32</span><span class="w"> </span><span class="n">InSeed</span><span class="p">){</span><span class="k">if</span><span class="p">(</span><span class="n">Owner</span><span class="o">!=</span><span class="n">InOwner</span><span class="o">||</span><span class="n">Seed</span><span class="o">!=</span><span class="n">InSeed</span><span class="p">){</span><span class="n">Owner</span><span class="o">=</span><span class="n">InOwner</span><span class="p">;</span><span class="n">Seed</span><span class="o">=</span><span class="n">InSeed</span><span class="p">;</span><span class="n">ScratchWeights</span><span class="p">.</span><span class="n">Reset</span><span class="p">();</span><span class="n">Regions</span><span class="p">.</span><span class="n">Reset</span><span class="p">();</span><span class="n">Hits</span><span class="o">=</span><span class="n">Misses</span><span class="o">=</span><span class="mi">0</span><span class="p">;}}</span>
+<span class="w"> </span><span class="cm">/** Maximum exact selection-input memoization entries retained per job. */</span>
+<span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">MaxEntries</span><span class="o">=</span><span class="mi">512</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="cm">/** One deterministic candidate using the existing feature shape voxels, including rejected diagnostic candidates. */</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">FVWVCaveFeaturePlan</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/** World-voxel attachment anchor/normal and planned inclusive voxel bounds of a cave feature candidate. */</span>
+<span class="w">    </span><span class="n">FIntVector</span><span class="w"> </span><span class="n">Anchor</span><span class="o">=</span><span class="n">FIntVector</span><span class="o">::</span><span class="n">ZeroValue</span><span class="p">,</span><span class="n">Normal</span><span class="o">=</span><span class="n">FIntVector</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="n">Min</span><span class="o">=</span><span class="n">FIntVector</span><span class="o">::</span><span class="n">ZeroValue</span><span class="p">,</span><span class="n">Max</span><span class="o">=</span><span class="n">FIntVector</span><span class="o">::</span><span class="n">ZeroValue</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Deterministic overlap priority, snapshot-local biome/feature indices and diagnostic rejection name. */</span>
+<span class="w">    </span><span class="n">uint64</span><span class="w"> </span><span class="n">Priority</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">int32</span><span class="w"> </span><span class="n">Biome</span><span class="o">=</span><span class="n">INDEX_NONE</span><span class="p">,</span><span class="n">Feature</span><span class="o">=</span><span class="n">INDEX_NONE</span><span class="p">;</span><span class="n">FName</span><span class="w"> </span><span class="n">Rejection</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Relative blocks selected from the existing structure shape parts for this candidate. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVFeatureShapeRuntimeVoxel</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Voxels</span><span class="p">;</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVFeatureActorPlan</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Actors</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">VWVFeaturePlacement</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/** Copy a generic feature rule/shape to native runtime data through the existing block palette. */</span>
+<span class="w">    </span><span class="n">ULTIMATEVOXELWORLDSRUNTIME_API</span><span class="w"> </span><span class="n">FVWVFeatureRuntimeData</span><span class="w"> </span><span class="n">Snapshot</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVBiomeFeaturePlacement</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Feature</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FName</span><span class="p">,</span><span class="n">uint8</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">Palette</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSRUNTIME_API</span><span class="w"> </span><span class="n">FVWVUndergroundSnapshot</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="cm">/** World seed/sea level and immutable cave snapshot captured before background generation. */</span>
+<span class="w">    </span><span class="n">int32</span><span class="w"> </span><span class="n">Seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">SeaLevel</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVCaveSnapshot</span><span class="p">,</span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Caves</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Compiled independent 3D underground-biome output and selected instruction index. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVGraphInstruction</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Selection</span><span class="p">;</span><span class="n">int32</span><span class="w"> </span><span class="n">SelectionOutput</span><span class="o">=</span><span class="n">INDEX_NONE</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Native underground eligibility, palette, ore, basin and generic feature definitions. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVUndergroundBiomeRuntime</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Biomes</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Shared bounded immutable basin results, independent of voxel chunk loading order. */</span>
+<span class="w">    </span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="n">FVWVUndergroundWaterCache</span><span class="p">,</span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;</span><span class="w"> </span><span class="n">WaterCache</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Shared deterministic accepted/rejected generic feature candidate memoization. */</span>
+<span class="w">    </span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="n">FVWVFeatureCandidateCache</span><span class="p">,</span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FeatureCache</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Shared exact continuous cave-field/biome sample pages across generation jobs. */</span>
+<span class="w">    </span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="n">FVWVUndergroundFieldCache</span><span class="p">,</span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FieldCache</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Select independent underground biome at voxel XYZ using surface context and optional exact memoization. */</span>
+<span class="w">    </span><span class="n">int32</span><span class="w"> </span><span class="nf">Select</span><span class="p">(</span><span class="n">FVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="kt">float</span><span class="w"> </span><span class="n">Surface</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">SurfaceBiome</span><span class="p">,</span><span class="n">FVWVUndergroundSelectionCache</span><span class="o">*</span><span class="w"> </span><span class="n">Cache</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Resolve continuous cave field and underground biome data at a voxel using local/shared exact samples. */</span>
+<span class="w">    </span><span class="n">FVWVUndergroundSample</span><span class="w"> </span><span class="nf">Sample</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="kt">float</span><span class="w"> </span><span class="n">Surface</span><span class="p">,</span><span class="n">FName</span><span class="w"> </span><span class="n">SurfaceBiome</span><span class="p">,</span><span class="n">FVWVUndergroundSelectionCache</span><span class="o">*</span><span class="w"> </span><span class="n">Cache</span><span class="o">=</span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Resolve cave floor/wall/ceiling/stone palettes and ore rules for remaining solid terrain. */</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w"> </span><span class="nf">SurfaceBlock</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="n">uint8</span><span class="w"> </span><span class="n">Base</span><span class="p">,</span><span class="n">FVWVUndergroundSample</span><span class="w"> </span><span class="n">Sample</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVGraphEvaluationContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Determine which expensive classification, normal, water and region fields the authored palettes read. */</span>
+<span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="nf">PaletteContextRequirements</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVUndergroundBiomeRuntime</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Biome</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Copy cave, biome, ore, water and generic feature settings into immutable worker data on the game thread. */</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVUndergroundSnapshot</span><span class="p">,</span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Build</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">UVWVWorldGenerationProfile</span><span class="o">*</span><span class="w"> </span><span class="n">Profile</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FName</span><span class="p">,</span><span class="n">uint8</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">Blocks</span><span class="p">,</span><span class="n">int32</span><span class="w"> </span><span class="n">Seed</span><span class="p">,</span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVCaveSnapshot</span><span class="p">,</span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Caves</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FName</span><span class="p">,</span><span class="n">uint8</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">Fluids</span><span class="o">=</span><span class="p">{},</span><span class="n">int32</span><span class="w"> </span><span class="n">FieldCacheMB</span><span class="o">=</span><span class="mi">128</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Resolve a bounded static basin fluid ID; cache-only queries do not wait and bAllowBuild permits worker planning. */</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w"> </span><span class="nf">StaticFluid</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="n">TFunction</span><span class="o">&lt;</span><span class="n">FVWVUndergroundColumn</span><span class="p">(</span><span class="n">FIntPoint</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Column</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bAllowBuild</span><span class="o">=</span><span class="nb">false</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="cm">/** Per-job bounded memoization, shared by chunk generation and voxel queries. */</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ULTIMATEVOXELWORLDSRUNTIME_API</span><span class="w"> </span><span class="n">FVWVUndergroundSampler</span>
+<span class="p">{</span>
+<span class="cm">/** Bind job-local sampling to an immutable snapshot and native surface-column provider. */</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">FVWVUndergroundSampler</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVUndergroundSnapshot</span><span class="o">&amp;</span><span class="w"> </span><span class="n">In</span><span class="p">,</span><span class="n">TFunction</span><span class="o">&lt;</span><span class="n">FVWVUndergroundColumn</span><span class="p">(</span><span class="n">FIntPoint</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">InColumn</span><span class="p">)</span><span class="o">:</span><span class="n">Data</span><span class="p">(</span><span class="n">In</span><span class="p">),</span><span class="n">Column</span><span class="p">(</span><span class="n">MoveTemp</span><span class="p">(</span><span class="n">InColumn</span><span class="p">)){}</span>
+<span class="w">    </span><span class="cm">/** Resolve continuous cave field and underground biome data at a voxel using local/shared exact samples. */</span>
+<span class="w">    </span><span class="n">FVWVUndergroundSample</span><span class="w"> </span><span class="n">Sample</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Reserve dense sample/column storage for a bounded region to avoid repeated hash lookups. */</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">ReserveRegion</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">Min</span><span class="p">,</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">Size</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Shared field hits/misses and actual field evaluations recorded by this job sampler. */</span>
+<span class="w">    </span><span class="n">uint64</span><span class="w"> </span><span class="n">SharedHits</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">SharedMisses</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">EvaluatedSamples</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Job-local basin cache hits and shared basin-cache lookups for profiling. */</span>
+<span class="w"> </span><span class="n">uint64</span><span class="w"> </span><span class="n">WaterRegionLocalHits</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span><span class="n">WaterRegionSharedLookups</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** True after a required static-water region lookup remains unresolved in this query. */</span>
+<span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bWaterPending</span><span class="o">=</span><span class="nb">false</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Resolve a bounded static basin fluid ID; cache-only queries do not wait and bAllowBuild permits worker planning. */</span>
+<span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="nf">StaticFluid</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bAllowBuild</span><span class="o">=</span><span class="nb">false</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Build cave/palette graph context using the sampled field and surface column. */</span>
+<span class="w">    </span><span class="n">FVWVGraphEvaluationContext</span><span class="w"> </span><span class="nf">Context</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="n">FVWVUndergroundSample</span><span class="w"> </span><span class="n">Sample</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Apply carving, underground palettes and ores to Base while preserving cave air. */</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w"> </span><span class="nf">ApplySolid</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="n">uint8</span><span class="w"> </span><span class="n">Base</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Resolve procedural support/clearance block state before persistent player overrides. */</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w"> </span><span class="nf">ProceduralBlock</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Plan deterministic generic features intersecting a bounded region; optionally keep rejected candidates/reasons. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVCaveFeaturePlan</span><span class="o">&gt;</span><span class="w"> </span><span class="n">PlanFeatures</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">Min</span><span class="p">,</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">Max</span><span class="p">,</span><span class="kt">bool</span><span class="w"> </span><span class="n">bIncludeRejected</span><span class="o">=</span><span class="nb">false</span><span class="p">);</span>
+<span class="k">private</span><span class="o">:</span>
+<span class="w">    </span><span class="cm">/** Immutable rules and native surface-column callback bound for this job. */</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">FVWVUndergroundSnapshot</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Data</span><span class="p">;</span><span class="n">TFunction</span><span class="o">&lt;</span><span class="n">FVWVUndergroundColumn</span><span class="p">(</span><span class="n">FIntPoint</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Column</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Sparse exact XYZ sample memoization outside the dense reserved region. */</span>
+<span class="w">    </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FIntVector</span><span class="p">,</span><span class="n">FVWVUndergroundSample</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Samples</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Exact job-local graph input/weight memoization, bound to the snapshot seed/owner. */</span>
+<span class="w"> </span><span class="n">FVWVUndergroundSelectionCache</span><span class="w"> </span><span class="n">SelectionCache</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** World-voxel origin and XYZ dimensions reserved for dense sample lookup. */</span>
+<span class="w">    </span><span class="n">FIntVector</span><span class="w"> </span><span class="n">DenseMin</span><span class="o">=</span><span class="n">FIntVector</span><span class="o">::</span><span class="n">ZeroValue</span><span class="p">,</span><span class="n">DenseSize</span><span class="o">=</span><span class="n">FIntVector</span><span class="o">::</span><span class="n">ZeroValue</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Dense exact samples and per-cell readiness bits for the reserved region. */</span>
+<span class="w">    </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVUndergroundSample</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DenseSamples</span><span class="p">;</span><span class="n">TBitArray</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">DenseValid</span><span class="p">;</span>
+<span class="w">    </span><span class="cm">/** Read/compute an exact sample through snapshot-owned field pages using supplied column context. */</span>
+<span class="w">    </span><span class="n">FVWVUndergroundSample</span><span class="w"> </span><span class="nf">SharedSample</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVUndergroundColumn</span><span class="o">&amp;</span><span class="w"> </span><span class="n">C</span><span class="p">);</span>
+<span class="w"> </span><span class="cm">/** Read/memoize the surface column supplying elevation, biome and water for underground rules. */</span>
+<span class="w"> </span><span class="n">FVWVUndergroundColumn</span><span class="w"> </span><span class="nf">ColumnAt</span><span class="p">(</span><span class="n">FIntPoint</span><span class="w"> </span><span class="n">P</span><span class="p">);</span>
+<span class="w"> </span><span class="cm">/** Evaluate only context fields required by the authored palette/ore graphs. */</span>
+<span class="w"> </span><span class="n">FVWVGraphEvaluationContext</span><span class="w"> </span><span class="nf">BuildContext</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">P</span><span class="p">,</span><span class="n">FVWVUndergroundSample</span><span class="w"> </span><span class="n">S</span><span class="p">,</span><span class="n">uint8</span><span class="w"> </span><span class="n">Requirements</span><span class="p">);</span>
+<span class="w"> </span><span class="cm">/** Dense native XY surface columns and readiness bits shared across vertical samples. */</span>
+<span class="w"> </span><span class="n">TArray</span><span class="o">&lt;</span><span class="n">FVWVUndergroundColumn</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DenseColumns</span><span class="p">;</span><span class="n">TBitArray</span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">DenseColumnValid</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Job-local bounded references to immutable water basins, avoiding repeated shared lookups. */</span>
+<span class="w"> </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FIntVector</span><span class="p">,</span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVUndergroundWaterRegion</span><span class="p">,</span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">WaterRegions</span><span class="p">;</span>
+<span class="w"> </span><span class="cm">/** Check the job-local immutable basin cache before shared-cache lookup. */</span>
+<span class="w"> </span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVUndergroundWaterRegion</span><span class="p">,</span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FindWaterRegion</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">Key</span><span class="p">);</span>
+<span class="w"> </span><span class="cm">/** Retain a bounded set of immutable basin results for this sampling job. */</span>
+<span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">RememberWaterRegion</span><span class="p">(</span><span class="n">FIntVector</span><span class="w"> </span><span class="n">Key</span><span class="p">,</span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">FVWVUndergroundWaterRegion</span><span class="p">,</span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Region</span><span class="p">);</span>
+<span class="w">    </span><span class="cm">/** Job-local references to shared exact cave-field pages used by this sampler. */</span>
+<span class="w">    </span><span class="n">TMap</span><span class="o">&lt;</span><span class="n">FIntVector</span><span class="p">,</span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="n">FVWVUndergroundFieldCache</span><span class="o">::</span><span class="n">FPage</span><span class="p">,</span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">FieldPages</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright 2026 ParallelBeamStudio. All Rights Reserved.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.tabs","navigation.sections","navigation.top","navigation.indexes","search.suggest","search.highlight","content.code.copy"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+    
+  </body>
+</html>
