@@ -49,13 +49,15 @@ const server = http.createServer((request, response) => {
     if (!searchResults.includes('SetVoxelBlockAt')) errors.push('Search did not return SetVoxelBlockAt.');
     const exactResult = page.locator('a:visible[href*="#avwvworldactor-setvoxelblockat"]').first();
     await exactResult.click();
-    await page.waitForURL('**/reference/runtime/vwvworldactor/#avwvworldactor-setvoxelblockat');
+    await page.waitForURL(url => url.pathname.endsWith('/reference/runtime/vwvworldactor/')
+      && url.hash === '#avwvworldactor-setvoxelblockat', {waitUntil:'domcontentloaded'});
+    const searchResultUrl = page.url(); // Search may add its highlight query string.
     await page.setViewportSize({width:390,height:844});
     await page.goto(base + '/', {waitUntil:'networkidle'});
     await page.screenshot({path:path.join(qa,prefix+'mobile.png'),fullPage:true});
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     if (overflow) errors.push('Home page overflows the mobile viewport.');
-    const report = {title,home,apiAnchor:true,search:searchResults.includes('SetVoxelBlockAt'),searchResultNavigation:true,mobileOverflow:overflow,errors};
+    const report = {title,home,apiAnchor:true,search:searchResults.includes('SetVoxelBlockAt'),searchResultNavigation:true,searchResultUrl,mobileOverflow:overflow,errors};
     fs.writeFileSync(path.join(qa,prefix+'report.json'), JSON.stringify(report,null,2));
     console.log(JSON.stringify(report,null,2));
     if (errors.length) process.exitCode=1;
